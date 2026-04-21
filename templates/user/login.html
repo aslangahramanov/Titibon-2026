@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+
+<script>
+  function togglePassword() {
+    const passwordInput = document.getElementById("password");
+    const eyeIcon = document.getElementById("eyeIcon");
+
+    if (passwordInput.type === "password") {
+      passwordInput.type = "text";
+      eyeIcon.classList.remove("fa-eye");
+      eyeIcon.classList.add("fa-eye-slash");
+    } else {
+      passwordInput.type = "password";
+      eyeIcon.classList.remove("fa-eye-slash");
+      eyeIcon.classList.add("fa-eye");
+    }
+  }
+</script>
+
+
+<div class="login-space py-5 my-5">
+  <div class="container d-flex justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <form action="{% url 'user:login' %}" method="POST" >
+        {% csrf_token %}
+        <div class="text-center mb-4">
+          <h4 class="fw-bold">Hesabınıza Daxil Olun</h4>
+          {% if fail %}
+          <p class="text-danger">Email və ya şifrə yanlışdır</p>
+        {% endif %}
+        </div>
+        <div class="form-group mb-3">
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            placeholder="İstifadəçi adı"
+            name="username"
+            id="username"
+            required
+          />
+        </div>
+        <div class="form-group mb-3 position-relative">
+          <input
+            type="password"
+            class="form-control form-control-sm"
+            placeholder="Şifrə"
+            name="password"
+            id="password"
+            required
+          />
+          <span class="position-absolute" style="top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;" onclick="togglePassword()">
+            <i id="eyeIcon" class="fas fa-eye"></i>
+          </span>
+        </div>
+
+        <div class="form-btn mt-3 text-center">
+          <button class="ot-btn btn-sm px-4" type="submit">
+            Daxil Ol <i class="fas fa-arrow-right ms-2"></i>
+          </button>
+        </div>
+        <div class="text-center mt-3">
+          <a href="{% url "user:register" %}" class="text-decoration-none small text-primary">
+            <span style="color: black; font-size: 16px">Hesabınız yoxdur? <span style="font-weight: 600">Qeydiyyatdan keçin</span></span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock main %}

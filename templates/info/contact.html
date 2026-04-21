@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+
+{% block main %}
+
+
+    <div
+      style="height: 280px;"
+      class="breadcumb-wrapper"
+      data-bg-src="{% if static_info.breadcrumb_image %}{{static_info.breadcrumb_image.url}}{% endif %}"
+    >
+      <div class="container">
+        {% comment %} <div class="breadcumb-content">
+          <h1 class="breadcumb-title" data-cue="slideInUp">Bizimlə Əlaqə</h1>
+          <ul class="breadcumb-menu">
+            <li data-cue="slideInUp" data-delay="100">
+              <a href="{% url "info:home" %}">Ana Səhifə</a>
+            </li>
+            <li data-cue="slideInUp" data-delay="100">Bizimlə Əlaqə</li>
+          </ul>
+        </div> {% endcomment %}
+      </div>
+    </div>
+    <div class="space" id="contact-sec">
+      <div class="container">
+        <div class="contact-wrap1">
+          <div class="row gy-40 gx-60 justify-content-center">
+            <div class="col-lg-4">
+              <div class="contact-feature-wrap">
+                <div class="contact-feature-wrap-details">
+                  <div class="footer-contact" data-cue="slideInLeft">
+                    <div class="box-icon"><i class="fas fa-home"></i></div>
+                    <div class="media-body">
+                      <p class="box-label">Ünvan</p>
+                        <h4 class="box-title">
+                        {{static_info.address}}
+                      </h4>
+                    </div>
+                  </div>
+                  <div class="footer-contact" data-cue="slideInLeft">
+                    <div class="box-icon"><i class="fas fa-phone"></i></div>
+                    <div class="media-body">
+                      <p class="box-label">Telefon</p>
+                      <h4 class="box-title">
+                        <a href="tel:{{static_info.phone}}">{{static_info.phone}}</a>
+                      </h4>
+                    </div>
+                  </div>
+                  <div class="footer-contact" data-cue="slideInLeft">
+                    <div class="box-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="media-body">
+                      <p class="box-label">Email</p>
+                      <h4 class="box-title">
+                        <a href="mailto:{{static_info.email}}"
+                          >{{static_info.email}}</a
+                        >
+                      </h4>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="contact-form1">
+                <h4 class="contact-form-title">Müraciət Göndər</h4>
+                <form
+                  action=""
+                  method="POST"
+                  class="input-label ajax-contact"
+                >
+                  <div class="row">
+                    <div class="form-group col-sm-6">
+                      <input
+                        type="text"
+                        class="form-control bg-white"
+                        placeholder="Adınız"
+                        name="name"
+                        id="name"
+                        required=""
+                      />
+                    </div>
+                    <div class="form-group col-sm-6">
+                      <input
+                        type="text"
+                        class="form-control bg-white"
+                        placeholder="Soyadınız"
+                        name="surname"
+                        id="surname"
+                        required=""
+                      />
+                    </div>
+                    <div class="form-group col-sm-6">
+                      <input
+                        type="text"
+                        class="form-control bg-white"
+                        placeholder="Telefon"
+                        name="phone"
+                        id="phone"
+                        required=""
+                      />
+                    </div>
+                    <div class="form-group col-sm-6">
+                      <input
+                        type="email"
+                        class="form-control bg-white"
+                        placeholder="E-poçt"
+                        name="email"
+                        id="email"
+                        required=""
+                      />
+                    </div>
+                    <div class="form-group col-12">
+                      <textarea
+                        name="message"
+                        id="message"
+                        cols="30"
+                        placeholder="Mesajınız"
+                        rows="3"
+                        class="form-control bg-white"
+                        required=""
+                      ></textarea>
+                    </div>
+                    <div class="form-btn col-12 mt-10">
+                      <button class="ot-btn">
+                        Göndər <i class="fas fa-arrow-right ms-2"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <p class="form-messages mb-0 mt-3"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="">
+      <div class="contact-map">
+        <iframe
+          src="{{static_info.map_link}}"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+
+{% endblock main %}

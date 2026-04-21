@@ -1,0 +1,602 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+
+{% block main %}
+  
+    
+
+<div class="ot-hero-wrapper hero-1" id="hero">
+  <div class="hero-shape1 ripple-animation">
+    <img src="{% static "" %}assets/img/hero/hero-shape1-1.png" alt="img" />
+  </div>
+  <div class="hero-shape2 ripple-animation">
+    <img src="{% static "" %}assets/img/hero/hero-shape1-1.png" alt="img" />
+  </div>
+  <div class="swiper hero-slider">
+  <div class="swiper-wrapper">
+    {% for slider in sliders %}
+    
+    <div class="swiper-slide">
+      <div class="hero-inner">
+        <div class="container">
+          <div class="row gy-40">
+            <div class="col-xxl-12">
+              <div class="hero-image-wrapper">
+                <picture>
+                  <!-- Mobil üçün şəkil -->
+                  <source srcset="{{ slider.mobile_image.url }}" media="(max-width: 767px)">
+                  <!-- Desktop üçün şəkil -->
+                  <img src="{{ slider.image.url }}" alt="{{ slider.title }}">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        
+    {% endfor %}
+  </div>
+
+  <div class="swiper-pagination"></div>
+</div>
+
+</div>
+<section class="mt-60">
+  <div class="container">
+    <div class="row gy-4">
+      {% for feature in features %}
+      
+      <div class="col-lg-3 col-sm-6" data-cue="slideInUp">
+        <div class="feature-list" data-theme-color="{{feature.color_code}}">
+          <div class="box-icon">
+            <img src="{{feature.icon.url}}" alt="{{feature.title}}" />
+          </div>
+          <div class="media-body">
+            <h3 class="box-title">{{feature.title}}</h3>
+            <p class="box-text">{{feature.text}}</p>
+          </div>
+        </div>
+      </div>
+      
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="space">
+  <div class="container">
+    <div
+      class="row justify-content-md-between justify-content-center text-center text-md-start"
+    >
+      <div class="col-sm-auto">
+        <div class="title-area" data-cue="slideInUp">
+          <h2 class="sec-title">Həftənin Endirimi</h2>
+        </div>
+      </div>
+      <div class="col-sm-auto">
+        <div class="sec-btn" data-cue="slideInUp">
+          <ul
+            class="counter-list deal-counter"
+            data-offer-date="{{ offer.expire_date|date:'Y/m/d H:i:s' }}"
+          >
+            <li>
+              <div>
+                <div class="day count-number">00</div>
+                <span class="count-name">Gün</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="hour count-number">00</div>
+                <span class="count-name">Saat</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="minute count-number">00</div>
+                <span class="count-name">Dəqiqə</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <div class="seconds count-number">00</div>
+                <span class="count-name">Saniyə</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slider-area slider-drag-wrap">
+      <div
+        class="swiper ot-slider"
+        id="productGridSlider1"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"600":{"slidesPerView":"1"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1200":{"slidesPerView":"4"},"1400":{"slidesPerView":"5"}}}'
+      >
+        <div class="swiper-wrapper">
+          {% for product in offer.product.all %}
+
+            <div class="swiper-slide">
+              
+              {% include "partials/product-card-grid.html" with product=product %}
+
+            </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="space-bottom overflow-hidden">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-4 col-lg-6 col-md-8">
+        <div class="title-area text-center">
+          <h2 class="sec-title" data-cue="slideInUp">Kateqoriyalar</h2>
+          <p class="sec-text" data-cue="slideInUp" data-delay="100">
+            Sizə lazım olan məhsulu asanlıqla tapmaq üçün kateqoriyalar üzrə axtarış edin. Hər yaşa və ehtiyaca uyğun seçimlər sizi gözləyir!
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slider-area">
+      <div
+        class="swiper ot-slider"
+        id="categorySlider1"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"400":{"slidesPerView":"2"},"768":{"slidesPerView":"3"},"992":{"slidesPerView":"4"},"1200":{"slidesPerView":"5"},"1400":{"slidesPerView":"6"}}}'
+      >
+        <div class="swiper-wrapper">
+          {% for category in categories %}
+          
+          {% if category.image %}
+          
+          <div class="swiper-slide">
+            <div class="category-card" data-cue="slideInUp">
+              <div class="box-img" data-theme-color="#AD6643">
+                <a href="{% url 'shop:products' %}?category={{category.slug}}">
+                  <img
+                  src="{{category.image.url}}"
+                  alt="{{category.name}}"
+                />
+                </a>
+              </div>
+              <h3 class="box-title">
+                <a href="{% url "shop:products" %}?category={{category.slug}}">{{category.name}}</a>
+              </h3>
+            </div>
+          </div>
+          
+          {% endif %}
+          
+          {% endfor %}
+        </div>
+      </div>
+      <button
+        data-slider-prev="#categorySlider1"
+        class="slider-arrow slider-prev"
+      >
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <button
+        data-slider-next="#categorySlider1"
+        class="slider-arrow slider-next"
+      >
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</section>
+<section class="position-relative space overflow-hidden bg-smoke3">
+  <div
+    class="cloud-bg-top-shape1"
+    data-bg-src="{% static "" %}assets/img/shape/cloud.png"
+  ></div>
+  <div
+    class="cloud-bg-bottom-shape1"
+    data-bg-src="{% static "" %}assets/img/shape/cloud.png"
+  ></div>
+  <div class="container">
+    <div
+      class="row justify-content-xl-between justify-content-center align-items-center"
+    >
+      <div class="col-xl-4 col-lg-6 col-md-8">
+        <div
+          class="title-area text-xl-start text-center"
+          data-cue="slideInUp"
+        >
+          <h2 class="sec-title">Trend Məhsullar</h2>
+        </div>
+      </div>
+    </div>
+    <div class="row gy-30 justify-content-center">
+      {% comment %} <div class="col-xxl-7">
+        <div class="row gy-30 filter-active">
+          
+          {% for product in products %}
+          
+          <div class="col-xl-4 col-lg-4 col-md-6">
+            {% include "partials/product-card-grid.html" with product=product %}
+          </div>
+          
+          {% endfor %}
+
+        </div>
+      </div> {% endcomment %}
+      <div class="col-xxl-8">
+       <div class="row gy-30">
+          
+          {% for product in products %}
+          
+          <div class="col-xl-4 col-lg-4 col-md-6">
+            {% include "partials/product-card-grid.html" with product=product %}
+          </div>
+          
+          {% endfor %}
+
+        </div>
+      </div>
+      <div class="col-xxl-4 col-xl-6 col-lg-8">
+        <a href="{% url 'shop:products' %}" class="ad-card mb-3"><img class="w-100" src="{{trend_banner.image.url}}" alt="img"
+        /></a>
+        <a href="{% url 'shop:products' %}" class="ad-card"><img class="w-100" src="{{trend_banner.image_two.url}}" alt="img"
+        /></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="space">
+  <div class="container z-index-common">
+    <div class="row gy-30 justify-content-center">
+      
+      {% for s_banner in special_banners %}
+      
+      <div class="col-xl-4 col-lg-6">
+        <div
+          class="offer-card mega-hover"
+        >
+        <img src="{{s_banner.image.url}}" alt="">
+        </div>
+      </div>
+      
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+{% comment %} <section class="space-bottom overflow-hidden">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-4 col-lg-6 col-md-8">
+        <div class="title-area text-center">
+          <h2 class="sec-title" data-cue="slideInUp">Yaşa Görə Filterlə</h2>
+          <p class="sec-text" data-cue="slideInUp" data-delay="100">
+            Uşaqlar üçün uyğun məhsulları yaş qruplarına görə asanlıqla seçin. Körpələrdən məktəblilərə qədər hər yaş üçün ideal məhsullar burada!
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slider-area">
+      <div
+        class="swiper ot-slider"
+        id="categorySlider2"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"400":{"slidesPerView":"2"},"768":{"slidesPerView":"3"},"992":{"slidesPerView":"4"},"1200":{"slidesPerView":"5"}}}'
+      >
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="category-card2" data-cue="slideInUp">
+              <a href="{% url 'shop:products' %}?age=0-2" class="box-img" data-theme-color="#C9E5EC"
+                ><div
+                  class="box-img-border"
+                  data-theme-color="#E6F5F9"
+                ></div>
+                <img
+                  src="{% static "" %}assets/img/category/category_card2_1.png"
+                  alt="Image"
+              /></a>
+              <h3 class="box-title"><a href="{% url 'shop:products' %}?age=0-2">0-2 Years</a></h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="category-card2" data-cue="slideInUp">
+              <a href="{% url 'shop:products' %}?age=3-4" class="box-img" data-theme-color="#E5C3EB"
+                ><div
+                  class="box-img-border"
+                  data-theme-color="#F6E6F9"
+                ></div>
+                <img
+                  src="{% static "" %}assets/img/category/category_card2_2.png"
+                  alt="Image"
+              /></a>
+              <h3 class="box-title"><a href="{% url 'shop:products' %}?age=3-4">3-4 Years</a></h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="category-card2" data-cue="slideInUp">
+              <a href="{% url 'shop:products' %}?age=4-7" class="box-img" data-theme-color="#BEEAB8"
+                ><div
+                  class="box-img-border"
+                  data-theme-color="#E0FBDD"
+                ></div>
+                <img
+                  src="{% static "" %}assets/img/category/category_card2_3.png"
+                  alt="Image"
+              /></a>
+              <h3 class="box-title"><a href="{% url 'shop:products' %}?age=4-7">4-7 Years</a></h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="category-card2" data-cue="slideInUp">
+              <a href="{% url 'shop:products' %}?age=7-10" class="box-img" data-theme-color="#FFBBBB"
+                ><div
+                  class="box-img-border"
+                  data-theme-color="#FFDCDC"
+                ></div>
+                <img
+                  src="{% static "" %}assets/img/category/category_card2_4.png"
+                  alt="Image"
+              /></a>
+              <h3 class="box-title"><a href="{% url 'shop:products' %}?age=7-10">7-10 Years</a></h3>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="category-card2" data-cue="slideInUp">
+              <a href="{% url 'shop:products' %}?age=12" class="box-img" data-theme-color="#EEE78D"
+                ><div
+                  class="box-img-border"
+                  data-theme-color="#FFFABD"
+                ></div>
+                <img
+                  src="{% static "" %}assets/img/category/category_card2_5.png"
+                  alt="Image"
+              /></a>
+              <h3 class="box-title"><a href="{% url 'shop:products' %}?age=12">12+ Years</a></h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        data-slider-prev="#categorySlider2"
+        class="slider-arrow slider-prev"
+      >
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <button
+        data-slider-next="#categorySlider2"
+        class="slider-arrow slider-next"
+      >
+        <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</section> {% endcomment %}
+<section class="space">
+  <div class="container">
+    <div
+      class="row justify-content-xl-between justify-content-center align-items-center"
+    >
+      <div class="col-xxl-8 col-lg-8 col-md-8">
+        <div class="title-area text-xl-start text-center">
+          <h2 class="sec-title" data-cue="slideInUp">
+            Həftənin Ən Çox Satılan Məhsulları
+          </h2>
+        </div>
+      </div>
+
+    </div>
+    <div class="row gy-30">
+      
+      <div class="slider-area slider-drag-wrap">
+      <div
+        class="swiper ot-slider"
+        id="productGridSlider1"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"600":{"slidesPerView":"1"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1200":{"slidesPerView":"4"},"1400":{"slidesPerView":"5"}}}'
+      >
+        <div class="swiper-wrapper">
+          {% for sold_product in products %}
+
+            <div class="swiper-slide">
+              
+              {% include "partials/product-card-grid.html" with product=sold_product %}
+
+            </div>
+
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+<section class="space">
+  <div class="container z-index-common">
+    <div
+      class="cta-box position-relative"
+    >
+      <div class="body-particle" id="cta-particle"></div>
+        <div class="col-xl-12">
+          <div class="bottom-banner-wrapper">
+            <a class="banner-redirect" href="{{ banner.link|default:'#' }}">
+              <picture>
+                {% if banner.mobile_image %}
+                  <source srcset="{{ banner.mobile_image.url }}" media="(max-width: 1100px)">
+                {% endif %}
+                <img src="{{ banner.image.url }}" alt="{{ banner.title }}">
+              </picture>
+            </a>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+{% comment %} <section class="space">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-xl-4 col-lg-6">
+        <div class="title-area text-center">
+          <h2 class="sec-title" data-cue="slideInUp">
+            Bloq
+          </h2>
+          <p class="sec-text" data-cue="slideInUp" data-delay="100">
+            Interdum et malesuada fames ac ante ipsum primis in faucibus.
+            Donec at nulla nulla. Duis posuere ex lacus
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="row gy-4 justify-content-center">
+      <div class="col-xxl-3 col-xl-4 col-md-6">
+        <div class="blog-card style2" data-cue="slideInUp">
+          <div class="blog-img">
+            <img src="{% static "" %}assets/img/blog/blog_1_1.png" alt="blog image" />
+            <span class="blog-tag">Activities</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <a href="blog.html"
+                ><i class="far fa-calendar-days"></i>Feb 16, 2025</a
+              >
+              <a href="blog.html"><i class="far fa-user"></i>By Babymart</a>
+            </div>
+            <h3 class="box-title">
+              <a href="blog-details.html"
+                >Montes suspendisse massa curae malesuada</a
+              >
+            </h3>
+            <a href="blog-details.html" class="link-btn"
+              >Read More<i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-xxl-3 col-xl-4 col-md-6">
+        <div class="blog-card style2" data-cue="slideInUp">
+          <div class="blog-img">
+            <img src="{% static "" %}assets/img/blog/blog_1_2.png" alt="blog image" />
+            <span class="blog-tag">Activities</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <a href="blog.html"
+                ><i class="far fa-calendar-days"></i>Mar 10, 2025</a
+              >
+              <a href="blog.html"><i class="far fa-user"></i>By Babymart</a>
+            </div>
+            <h3 class="box-title">
+              <a href="blog-details.html"
+                >Playful Picks Paradise: Kids’ Essentials with Dash.</a
+              >
+            </h3>
+            <a href="blog-details.html" class="link-btn"
+              >Read More<i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-xxl-3 col-xl-4 col-md-6">
+        <div class="blog-card style2" data-cue="slideInUp">
+          <div class="blog-img">
+            <img src="{% static "" %}assets/img/blog/blog_1_3.png" alt="blog image" />
+            <span class="blog-tag">Activities</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <a href="blog.html"
+                ><i class="far fa-calendar-days"></i>Jun 17, 2025</a
+              >
+              <a href="blog.html"><i class="far fa-user"></i>By Babymart</a>
+            </div>
+            <h3 class="box-title">
+              <a href="blog-details.html"
+                >Tiny Emporium: Playful Picks for Kids’ Delightful Days.</a
+              >
+            </h3>
+            <a href="blog-details.html" class="link-btn"
+              >Read More<i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-xxl-3 col-xl-4 col-md-6">
+        <div class="blog-card style2" data-cue="slideInUp">
+          <div class="blog-img">
+            <img src="{% static "" %}assets/img/blog/blog_1_4.png" alt="blog image" />
+            <span class="blog-tag">Activities</span>
+          </div>
+          <div class="blog-content">
+            <div class="blog-meta">
+              <a href="blog.html"
+                ><i class="far fa-calendar-days"></i>Jul 15, 2025</a
+              >
+              <a href="blog.html"><i class="far fa-user"></i>By Babymart</a>
+            </div>
+            <h3 class="box-title">
+              <a href="blog-details.html"
+                >Eu parturient dictumst fames quam tempor</a
+              >
+            </h3>
+            <a href="blog-details.html" class="link-btn"
+              >Read More<i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> {% endcomment %}
+<div class="space-bottom">
+  <div class="container ot-container">
+    <div
+      class="swiper ot-slider"
+      id="blogSlider1"
+      data-slider-options='{"breakpoints":{"0":{"slidesPerView":2},"576":{"slidesPerView":"2"},"768":{"slidesPerView":"3"},"992":{"slidesPerView":"4"},"1200":{"slidesPerView":"5"},"1400":{"slidesPerView":"7"}}}'
+    >
+      <div class="swiper-wrapper">
+        {% for brand in brands %}
+        
+        {% if brand.image %}
+        
+        <div class="swiper-slide">
+          <div class="brand-card" data-cue="slideInUp">
+            <a href="{% url "shop:products" %}?brand={{brand.slug}}"
+              ><img src="{{brand.image.url}}" alt="{{brand.name}}"
+            /></a>
+          </div>
+        </div>
+        
+        {% endif %}
+        
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<script>
+  const swiper = new Swiper('.hero-slider', {
+    loop: false,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    effect: 'slide',
+  });
+</script>
+
+
+
+{% endblock main %}

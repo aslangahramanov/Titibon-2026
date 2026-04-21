@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+
+{% block main %}
+
+
+    <div
+      style="height: 280px;"
+      class="breadcumb-wrapper"
+      data-bg-src="{% if static_info.breadcrumb_image %}{{static_info.breadcrumb_image.url}}{% endif %}"
+    >
+      <div class="container">
+        {% comment %} <div class="breadcumb-content">
+          <h1 class="breadcumb-title" data-cue="slideInUp">Favoritlər</h1>
+          <ul class="breadcumb-menu">
+            <li data-cue="slideInUp" data-delay="100">
+              <a href="{% url "info:home" %}">Ana Səhifə</a>
+            </li>
+            <li data-cue="slideInUp" data-delay="100">Favoritlər</li>
+          </ul>
+        </div> {% endcomment %}
+      </div>
+    </div>
+    <div class="space">
+      <div class="container">
+        <div class="tinv-wishlist woocommerce tinv-wishlist-clear">
+          <form action="#" method="post" autocomplete="off">
+            <table class="tinvwl-table-manage-list">
+              <thead>
+                <tr>
+                  <th class="product-remove"></th>
+                  <th class="product-thumbnail">&nbsp;</th>
+                  <th class="product-name">
+                    <span class="tinvwl-full">Məhsul Adı</span
+                    ><span class="tinvwl-mobile">Məhsul Adı</span>
+                  </th>
+                  <th class="product-price">Qiymət</th>
+                  <th class="product-date">Əlavə olunan tarix</th>
+                  <th class="product-stock">Stok Mövcudluğu</th>
+                  <th class="product-action">&nbsp;</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for wish in wishlist %}
+                
+                <tr class="wishlist_item">
+                  <td class="product-remove">
+                    <button
+                      type="submit"
+                      name="tinvwl-remove"
+                      value="58"
+                      title="Remove"
+                    >
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </td>
+                  <td class="product-thumbnail">
+                    <a href="{% url "shop:product" pk=wish.product.pk slug=wish.product.slug %}"
+                      ><img
+                        src="{{wish.product.images.first.image.url}}"
+                        style="transform: rotate({{wish.product.images.first.degree}}deg)"
+                        class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail"
+                        alt="{{wish.product.title}}"
+                    /></a>
+                  </td>
+                  <td class="product-name">
+                    <a href="{% url "shop:product" pk=wish.product.pk slug=wish.product.slug %}">{{wish.product.title}}</a>
+                  </td>
+                  <td class="product-price">
+                    <span class="woocommerce-Price-amount amount"
+                      ><bdi
+                        ><span class="woocommerce-Price-currencySymbol">{{wish.product.price}} </span
+                        >AZN</bdi
+                      ></span
+                    >
+                  </td>
+                  <td class="product-date">
+                    <time class="entry-date" datetime="2023-11-21 03:54:24"
+                      >{{wish.created | date:"d M Y"}}</time
+                    >
+                  </td>
+                  <td class="product-stock">
+                    <p class="stock in-stock">
+                      {% if wish.product.in_stock %}
+                      
+                      <span><i class="fas fa-check"></i></span
+                      ><span class="tinvwl-txt">Var</span>
+
+                      {% else %}
+
+                      <span><i class="fas fa-times"></i></span
+                      ><span class="tinvwl-txt">Tükəndi</span>
+                      
+                      {% endif %}
+                    </p>
+                  </td>
+                  <td class="product-action">
+                    <a
+                      href="{% url "shop:product" pk=wish.product.pk slug=wish.product.slug %}"
+                      class="button ot-btn"
+                    >
+                      <i class="fas fa-eye"></i
+                      ><span class="tinvwl-txt">Məhsula Bax</span>
+                    </a>
+                  </td>
+                </tr>
+                
+                {% endfor %}
+              </tbody>
+            </table>
+          </form>
+        </div>
+      </div>
+    </div>
+  
+
+
+{% endblock main %}

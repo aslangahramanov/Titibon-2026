@@ -1,0 +1,717 @@
+{% extends "base.html" %}
+
+
+{% block main %}
+
+
+
+{% comment %} <style>
+  /* Ana slayder üçün */
+  .swiper-slide {
+    width: 100% !important;
+    max-width: 600px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    margin: 0 auto;
+  }
+
+  .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  /* Thumbnail-lər */
+  .thumb-slider .swiper-slide {
+    width: 120px !important;
+    height: 120px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f9f9f9;
+  }
+
+  .thumb-slider .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Mobil uyğunluq */
+  @media (max-width: 768px) {
+    .swiper-slide {
+      max-width: 100%;
+      height: 350px;
+    }
+
+    .thumb-slider .swiper-slide {
+      width: 80px !important;
+      height: 80px !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .swiper-slide {
+      height: 350px;
+    }
+
+    .thumb-slider .swiper-slide {
+      width: 70px !important;
+      height: 70px !important;
+    }
+  }
+</style> {% endcomment %}
+
+
+
+<!-- Modal Lightbox -->
+<div id="lightbox-modal" class="lightbox-modal">
+  <span class="close-btn">&times;</span>
+  <span class="nav-btn prev-btn">&#10094;</span>
+  <img class="lightbox-content" id="lightbox-img" src="#"  alt="Zoomed Image">
+  <span class="nav-btn next-btn">&#10095;</span>
+</div>
+
+
+<section class="product-details mt-50 space-extra-bottom">
+  <div class="container">
+    <div class="row gx-60 gy-50">
+      <!-- Böyük şəkil -->
+<div class="col-lg-6">
+  <div class="product-big-img">
+    <div class="swiper main-slider big-product-image-slider">
+      <div class="swiper-wrapper">
+        {% for image in product.images.all %}
+          <div class="swiper-slide slide-container">
+            <div class="image-wrapper">
+              <img class="background-blur" src="{{ image.image.url }}" style="transform: rotate({{ image.degree }}deg)" alt="Product Background" />
+              <img class="main-image clickable" src="{{ image.image.url }}" style="transform: rotate({{ image.degree }}deg)" alt="Product Image" data-rotate="{{ image.degree }}" />
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Thumbnail slayder -->
+    <div class="swiper thumb-slider mt-3">
+      <div class="swiper-wrapper">
+
+        {% for image in product.images.all %}
+
+        <div class="swiper-slide">
+          <img class="thumb-background-blur" src="{{ image.image.url }}" style="transform: rotate({{ image.degree }}deg)" alt="Product Background" />
+          <img class="thumb-main-image" style="transform: rotate({{image.degree}}deg)" src="{{image.image.url}}" alt="Thumb" />
+        </div>
+
+        {% endfor %}
+
+
+        <style>
+          /* Thumb düymələrinin ümumi tərzi */
+          .thumb-prev,
+          .thumb-next {
+            width: 15px;
+            height: 35px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            cursor: pointer;
+            color: black;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+
+          }
+
+
+          .thumb-slider:hover .thumb-prev,
+          .thumb-slider:hover .thumb-next {
+            opacity: 1;
+            pointer-events: auto;
+          }
+
+
+          /* Thumb düymələrinin ümumi tərzi */
+          .thumb-prev i,
+          .thumb-next i {
+            font-size: 30px;
+          }
+
+          .swiper-button-prev::after,
+          .swiper-button-next::after {
+            display: none;
+          }
+
+        </style>
+
+      </div>
+      <div class="swiper-button-prev thumb-prev"><i class="fas fa-chevron-left"></i></div>
+      <div class="swiper-button-next thumb-next"><i class="fas fa-chevron-right"></i></div>
+    </div>
+  </div>
+</div>
+
+    <style>
+      .brand-image-wrapper {
+        position: relative;
+        overflow: visible;
+        width: 500px;
+      }
+
+      .brand-back-image {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(0%) translateX(50%) rotate(90deg);
+        opacity: 0.1;
+        pointer-events: none;
+        z-index: 0;
+        width: 100%;
+        height: 500px !important;
+      }
+
+      /* Tablet (768px - 991px) */
+      @media (max-width: 991px) {
+        .brand-image-wrapper {
+          width: 600px;
+        }
+
+        .brand-back-image {
+          transform: translateY(0%) translateX(30%) rotate(90deg);
+          height: 600px !important;
+        }
+      }
+
+      /* Mobil (≤ 767px) */
+      @media (max-width: 767px) {
+        .brand-image-wrapper {
+          width: 400px;
+        }
+
+        .brand-back-image {
+          transform: translateY(0%) translateX(0%) rotate(90deg);
+          height: 400px !important;
+        }
+      }
+
+      /* Ultra-Wide (≥ 1600px) */
+      @media (min-width: 1600px) {
+        .brand-image-wrapper {
+          width: 700px;
+        }
+
+        .brand-back-image {
+          transform: translateY(0%) translateX(50%) rotate(90deg);
+          height: 700px !important;
+        }
+      }
+
+
+    </style>
+
+      <div class="col-xxl-6 align-self-center position-relative">
+        <div class="brand-image-wrapper position-relative">
+          <img class="brand-back-image" src="{% if product.brand.image %}{{product.brand.image.url}}{% endif %}" alt="">
+        </div>
+        <div class="product-about">
+          <h2 class="product-title" data-cue="slideInUp">
+            {{product.title}}
+          </h2>
+          <div class="product-rating" data-cue="slideInUp">
+            <div class="star-rating" role="img" aria-label="Rated {{ avg_rating }} out of 5">
+              {% for i in "12345" %}
+                {% with i_int=forloop.counter %}
+                  {% if avg_rating >= i_int %}
+                    <i class="fas fa-star text-warning"></i>  {# tam ulduz #}
+                  {% elif avg_rating >= i_int|add:"-0.5" %}
+                    <i class="fas fa-star-half-stroke text-warning"></i> {# YENİ yarım ulduz #}
+                  {% else %}
+                    <i class="far fa-star text-warning"></i>  {# boş ulduz #}
+                  {% endif %}
+                {% endwith %}
+              {% endfor %}
+            </div>
+          
+            <a href="shop-details.html" class="woocommerce-review-link">
+              (<span class="count"> {{product.reviews.count}}</span> müştəri rəyi )
+            </a>
+          </div>
+
+          <style>
+            .description-container {
+              height: 400px;
+              overflow-y: auto;
+              margin: 10px 0;
+            }
+          </style>
+          
+          <div class="description-container">
+            <p class="text" data-cue="slideInUp">
+              {{ product.description | linebreaksbr | urlize }}
+            </p>
+          </div>
+          <p class="price" data-cue="slideInUp">
+            {{product.price}} AZN {% if product.old_price %}<del>{{product.old_price}} AZN</del>{% endif %}
+            {% if product.in_stock %}
+            <span class="stock-availability">Stokda var</span>
+            {% else %}
+            <span class="stock-unavailability">Stokda yoxdu</span>
+            {% endif %}
+          </p>
+          
+          <style>
+            .selected-color {
+              border: 1px solid black;
+              width: 25px !important;
+              height: 25px !important;
+              border-radius: 4px; /* istəyə görə yumşaq künclər */
+              box-shadow: 0 0 5px rgba(0, 0, 0, 0.15); /* istəyə bağlı incə kölgə effekti */
+            }
+
+            .color-option.disabled {
+                opacity: 0.3;
+                pointer-events: none;
+            }
+
+            .selected-size {
+              border: 1px solid black;
+              color: #d97e00 !important;
+              border-radius: 4px; /* istəyə görə yumşaq künclər */
+              box-shadow: 0 0 5px rgba(0, 0, 0, 0.15); /* istəyə bağlı incə kölgə effekti */
+            }
+
+          </style>
+
+          <form>
+
+            <div class="product-option" data-cue="slideInUp">
+            <!-- Ölçü -->
+            {% if product.size.all %}
+            
+            <div class="product-size-wrap">
+              <div class="product-option-title">Ölçü:</div>
+              {% for size in product.size.all %}
+                <a href="#" style="" class="size-option" data-size="{{ size.value }}">{{ size.value }}</a>
+              {% endfor %}
+            </div>
+            
+            {% endif %}
+            <div class="product-color-wrap">
+              <div class="product-option-title">Rəng:</div>
+
+              {% for item in product.color_stock.all %}
+                <a href="#"
+                  class="color-option {% if not item.stock %}disabled{% endif %}"
+                  data-color="{{ item.color.title }}"
+                  style="background-color: {{ item.color.color }}"
+                  title="{{ item.color.title }}">
+                </a>
+              {% endfor %}
+
+            </div>
+          </div>
+          <div class="actions">
+            <div class="quantity" data-cue="slideInUp">
+              <button class="quantity-minus qty-btn">
+                <i class="fas fa-minus"></i> <!-- dolu versiya -->
+              </button>
+              <input
+                id="quantity-inp-{{product.pk}}"
+                type="number"
+                class="qty-input"
+                step="1"
+                min="1"
+                max="100"
+                name="quantity"
+                value="1"
+                title="Qty"
+              />
+              <button class="quantity-plus qty-btn">
+                <i class="fas fa-plus"></i> <!-- dolu versiya -->
+              </button>
+            </div>
+
+            {% if product.in_stock %}
+            <button type="button" class="ot-btn add-to-cart-btn" data-url="{% url 'user:add_to_cart' %}" data-product-id="{{ product.id }}" data-csrf="{{ csrf_token }}">
+              <i class="fas fa-shopping-basket me-1"></i> Səbətə Əlavə Et
+            </button>
+            {% endif %}
+
+            <style>
+              .bounce {
+                animation: bounce 0.3s;
+              }
+
+              @keyframes bounce {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.4); }
+                100% { transform: scale(1); }
+              }
+            </style>
+            
+          
+            <button class="icon-btn wishlist-btn"
+                    data-product-id="{{ product.id }}"
+                    data-url="{% url 'user:toggle_wishlist' %}"
+                    data-csrf="{{ csrf_token }}">
+              <i class="{% if product.id in wishlist_ids %}fa-solid text-danger{% else %}fa-regular{% endif %} fa-heart"></i>
+            </button>
+          </div>
+
+          </form>
+
+
+
+          <script>
+
+            let selectedSize = "";
+            let selectedColor = "";
+
+            // Ölçü seçimi
+            document.querySelectorAll(".size-option").forEach(btn => {
+              btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                document.querySelectorAll(".size-option").forEach(el => el.classList.remove("selected-size"));
+                this.classList.add("selected-size");
+                selectedSize = this.dataset.size;
+              });
+            });
+
+            // Rəng seçimi
+            document.querySelectorAll(".color-option").forEach(btn => {
+              btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                document.querySelectorAll(".color-option").forEach(el => el.classList.remove("selected-color"));
+                this.classList.add("selected-color");
+                selectedColor = this.dataset.color;
+              });
+            });
+
+
+          </script>
+
+
+          
+          <div class="product_meta" data-cue="slideInUp">
+            <span class="sku_wrapper"
+              >Məhsul Kodu: <span class="sku">{{product.product_code}}</span></span
+            >
+            {% comment %} <span
+              >Teqlər: <a href="shop.html">i</a
+              ><a href="shop.html">12+ years</a></span
+            > {% endcomment %}
+            <span class="posted_in"
+              >Kateqoriya: <a href="shop.html">{{product.sub_category.name}}</a></span
+            >
+            <span
+              >Yas araligi: {% for age in product.age.all %}<a>{{age.title}}</a>{% endfor %}</span
+            >
+          </div>
+          {% comment %} <div class="checklist-wrap" data-cue="slideInUp">
+            <div class="row gy-2">
+              <div class="col-lg-5">
+                <div class="check-list">
+                  <ul>
+                    <li>
+                      <i class="fas fa-check"></i> Free shipping orders from
+                      $150
+                    </li>
+                    <li>
+                      <i class="fas fa-check"></i> 30 days exchange & return
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="check-list">
+                  <ul>
+                    <li>
+                      <i class="fas fa-check"></i>Flash Discount:
+                      Starting at 30% Off
+                    </li>
+                    <li>
+                      <i class="fas fa-check"></i> Safe & Secure online
+                      shopping
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div> {% endcomment %}
+        </div>
+      </div>
+    </div>
+    <ul class="nav product-tab-style1" id="productTab" role="tablist">
+      <li class="nav-item" role="presentation" data-cue="slideInUp">
+        <a
+          class="nav-link"
+          id="description-tab"
+          data-bs-toggle="tab"
+          href="#description"
+          role="tab"
+          aria-controls="description"
+          aria-selected="false"
+          >Məhsul Haqqında</a
+        >
+      </li>
+      <li class="nav-item" role="presentation" data-cue="slideInUp">
+        <a
+          class="nav-link"
+          id="information-tab"
+          data-bs-toggle="tab"
+          href="#information"
+          role="tab"
+          aria-controls="information"
+          aria-selected="false"
+          >Xüsusiyyətlər</a
+        >
+      </li>
+      <li class="nav-item" role="presentation" data-cue="slideInUp">
+        <a
+          class="nav-link active"
+          id="reviews-tab"
+          data-bs-toggle="tab"
+          href="#reviews"
+          role="tab"
+          aria-controls="reviews"
+          aria-selected="true"
+          >Rəylər ({{product.reviews.count}})</a
+        >
+      </li>
+    </ul>
+    <div class="tab-content" id="productTabContent">
+      <div
+        class="tab-pane fade"
+        id="description"
+        role="tabpanel"
+        aria-labelledby="description-tab"
+      >
+        <p class="mb-0">
+          {{product.description | linebreaksbr}}
+        </p>
+      </div>
+      <div
+        class="tab-pane fade"
+        id="information"
+        role="tabpanel"
+        aria-labelledby="information-tab"
+      >
+        <table class="woocommerce-table mb-0">
+          <tbody>
+            {% for detail in product.details.all %}
+
+            <tr>
+              <th>{{detail.title}}</th>
+              <td>{{detail.text}}</td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div
+        class="tab-pane fade show active"
+        id="reviews"
+        role="tabpanel"
+        aria-labelledby="reviews-tab"
+      >
+        <div class="woocommerce-Reviews">
+          <div class="ot-comments-wrap">
+            <ul class="comment-list">
+            {% for review in product.reviews.all %}
+
+              <li class="review ot-comment-item">
+                <div class="ot-post-comment">
+                  {% comment %} <div class="comment-avater">
+                    <img
+                      src="assets/img/blog/comment-author-5.png"
+                      alt="Comment Author"
+                    />
+                  </div> {% endcomment %}
+                  
+                  <div class="comment-content">
+                    <h4 class="name">{{review.name}}</h4>
+                    <span class="commented-on"
+                      >{{ review.created|date:"d M Y" }}</span
+                    >
+                    <div
+                      class="star-rating"
+                      role="img"
+                      aria-label="Rated 5.00 out of 5"
+                    >
+                      <div class="star-rating" role="img" aria-label="Rated {{ review.rating }} out of 5">
+                        {% for i in "12345" %}
+                          {% if forloop.counter <= review.star_count %}
+                            <i class="fas fa-star text-warning"></i>  {# Dolu ulduz #}
+                          {% else %}
+                            <i class="far fa-star text-warning"></i>  {# Boş ulduz #}
+                          {% endif %}
+                        {% endfor %}
+                      </div>
+                    </div>
+                    <p class="text">
+                      {{review.comment|linebreaksbr}}
+                    </p>
+                  </div>
+                  
+                </div>
+              </li>
+
+            {% endfor %}
+
+            </ul>
+          </div>
+
+          <style>
+            #star-rating .star {
+              font-size: 24px;
+              color: #ccc;
+              cursor: pointer;
+              margin-right: 5px;
+            }
+
+            #star-rating .star.active {
+              color: #f5a623;
+            }
+
+            #star-rating .star:hover,
+            #star-rating .star:hover .star {
+              color: #f5a623;
+            }
+          </style>
+
+
+
+          <form id="review-form" method="POST" action="">
+          {% csrf_token %}
+          <div class="ot-comment-form">
+            <div class="form-title">
+              <h5 class="blog-inner-title">Məhsulu Dəyərləndir</h5>
+            </div>
+            <div class="row gy-30">
+              <div class="col-12 form-group d-flex align-items-center">
+                <label class="me-3">Dərəcə:</label>
+                <div id="star-rating" class="d-flex">
+                  <i class="fas fa-star star" data-value="1"></i>
+                  <i class="fas fa-star star" data-value="2"></i>
+                  <i class="fas fa-star star" data-value="3"></i>
+                  <i class="fas fa-star star" data-value="4"></i>
+                  <i class="fas fa-star star" data-value="5"></i>
+                </div>
+                <input type="hidden" name="rating" id="rating-value" required>
+              </div>
+
+              <div class="col-md-6 form-group">
+                <label>Adınız*</label>
+                <input type="text" name="name" placeholder="Adınız" class="form-control" required />
+              </div>
+
+              <div class="col-md-6 form-group">
+                <label>Email*</label>
+                <input type="email" name="email" placeholder="Email" class="form-control" required />
+              </div>
+
+              <div class="col-12 form-group">
+                <label>Rəy*</label>
+                <textarea name="comment" placeholder="Rəy yazın" class="form-control" required></textarea>
+              </div>
+
+              <div class="col-12 form-group">
+                <input id="reviewcheck" name="terms" type="checkbox" required />
+                <label for="reviewcheck">Şərtlərlə razıyam</label>
+              </div>
+
+              <div class="col-12 form-group mb-0">
+                <button type="submit" class="ot-btn">Göndər</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            const stars = document.querySelectorAll("#star-rating .star");
+            const ratingInput = document.getElementById("rating-value");
+
+            stars.forEach((star) => {
+              star.addEventListener("click", function () {
+                const rating = this.getAttribute("data-value");
+                ratingInput.value = rating;
+
+                stars.forEach((s) => s.classList.remove("active"));
+                for (let i = 0; i < rating; i++) {
+                  stars[i].classList.add("active");
+                }
+              });
+            });
+          });
+        </script>
+
+
+        </div>
+      </div>
+    </div>
+    <div class="space-top mb-30">
+      <div class="row justify-content-center align-items-center">
+        <div class="col-xl-4">
+          <div class="title-area text-center">
+            <h2 class="sec-title">Oxşar Məhsullar</h2>
+            <p class="sec-text">
+              Axtardığınız Məhsulları Sizin Üçün Seçdik
+            </p>
+          </div>
+        </div>
+      </div>
+      <div
+        class="swiper ot-slider has-shadow"
+        id="productSlider1"
+        data-slider-options='{"breakpoints":{"0":{"slidesPerView":1},"576":{"slidesPerView":"2"},"768":{"slidesPerView":"2"},"992":{"slidesPerView":"3"},"1400":{"slidesPerView":"5"}}}'
+      >
+        <div class="swiper-wrapper">
+          {% for sim_product in similar_products %}
+          
+          <div class="swiper-slide">
+            {% include "partials/product-card-grid.html" with product=sim_product %}
+          </div>
+          
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+
+  const thumbSlider = new Swiper(".thumb-slider", {
+    spaceBetween: 10,
+    slidesPerView: 4,
+    freeMode: true,
+    watchSlidesProgress: true,
+    slideToClickedSlide: true,
+  });
+
+  const mainSlider = new Swiper(".main-slider", {
+    spaceBetween: 10,
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+    thumbs: {
+      swiper: thumbSlider,
+    },
+  });
+</script>
+
+
+{% endblock main %}
+
+

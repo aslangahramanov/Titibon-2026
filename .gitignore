@@ -1,0 +1,48 @@
+# Django uygulaması için .gitignore
+
+# Sanal ortam dosyaları (örneğin, virtualenv veya pipenv)
+
+# Virtualenv
+projectenv/
+ENV/
+
+# Django varsayılan ayar dosyası
+*.pyc
+
+# Django'nun veritabanı dosyaları
+*.db
+
+
+# Ortam dosyaları (örneğin, .env)
+# .env
+
+# IDE ve editör dosyaları
+.vscode/
+.idea/
+*.pydevproject
+*.pyc
+*.bak
+*.swp
+
+# Log dosyaları
+*.log
+
+
+# Yardımcı dosyalar ve klasörler
+__pycache__/
+*.bak
+*.swp
+*.tmp
+
+# Geliştirme sırasında oluşturulan geçici dosyalar
+*.bak
+*.swp
+*.tmp
+
+
+staticfiles/
+
+
+# IPv4 local connections:
+# Allow connections to the "defaultdb" database from specific IP address
+host    defaultdb        doadmin         private-titibondb-do-user-14638660-0.c.db.ondigitalocean.com        md5

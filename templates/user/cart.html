@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+
+
+{% block main %}
+
+
+    <div 
+      style="height: 280px;"
+      class="breadcumb-wrapper"
+      data-bg-src="{% if static_info.breadcrumb_image %}{{static_info.breadcrumb_image.url}}{% endif %}"
+    >
+      <div class="container">
+        {% comment %} <div class="breadcumb-content">
+          <h1 class="breadcumb-title" data-cue="slideInUp">Səbət</h1>
+          <ul class="breadcumb-menu">
+            <li data-cue="slideInUp" data-delay="100">
+              <a href="{% url "info:home" %}">Ana Səhifə</a>
+            </li>
+            <li data-cue="slideInUp" data-delay="100">Səbət</li>
+          </ul>
+        </div> {% endcomment %}
+      </div>
+    </div>
+    <div class="ot-cart-wrapper space-top space-extra-bottom">
+      <div class="container">
+        <form action="#" class="woocommerce-cart-form">
+          <table class="cart_table">
+            <thead>
+              <tr>
+                <th colspan="3" class="cart-col-image">Məhsul</th>
+                <th class="cart-col-price">Rəng</th>
+                <th class="cart-col-price">Qiymət</th>
+                <th class="cart-col-quantity">Miqdar</th>
+                <th class="cart-col-total">Cəmi</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              {% for cart in bascet %}
+              
+              <tr class="cart_item" id="cart-item-{{ cart.id }}">
+                <td data-title="Remove" id="cart-item-{{ cart.id }}">
+                  <a
+                    class="remove delete-cart-item"
+                    data-id="{{ cart.id }}"
+                    data-url="{% url 'user:remove_from_cart' %}"
+                    data-csrf="{{ csrf_token }}">
+                    <i class="fas fa-close"></i>
+                  </a>
+                </td>
+                <td data-title="Product">
+                  <a class="cart-productimage" href="{% url "shop:product" pk=cart.product.pk slug=cart.product.slug %}"
+                    ><img
+                      width="91"
+                      height="91"
+                      src="{{cart.product.images.first.image.url}}"
+                      style="transform: rotate({{cart.product.images.first.degree}}deg)"
+                      alt="{{cart.product.title}}"
+                  /></a>
+                </td>
+                <td data-title="Name">
+                  <a class="cart-productname" href="{% url "shop:product" pk=cart.product.pk slug=cart.product.slug %}"
+                    >{{cart.product.title}}</a
+                  >
+                </td>
+                <td data-title="Color">
+                  <span class="amount"
+                    >{{cart.color}}</span
+                  >
+                </td>
+                <!-- Qiymət -->
+                <td data-title="Price">
+                  <span class="amount price" data-price="{{ cart.product.price }}">
+                    <bdi>{{ cart.product.price }} <span>AZN</span></bdi>
+                  </span>
+                </td>
+
+                <!-- Miqdar -->
+                <td data-title="Quantity">
+                  <div class="quantity">
+                    <button type="button" class="quantity-minus-c qty-btn"> <i class="fas fa-minus"></i> </button>
+                    <input
+                      type="number"
+                      class="qty-input"
+                      value="{{ cart.quantity }}"
+                      min="1"
+                      max="99"
+                      data-item-id="{{ cart.id }}"
+                      data-url="{% url 'user:update_cart_quantity' %}"
+                      data-csrf="{{ csrf_token }}"
+                    />
+                    <button type="button" class="quantity-plus-c qty-btn"> <i class="fas fa-plus"></i> </button>
+                  </div>
+                </td>
+
+                <!-- Total -->
+                <td data-title="Total">
+                  <span class="amount total-price" id="total-{{ cart.id }}">
+                    <bdi>{{ cart.total_price }} <span>AZN</span></bdi>
+                  </span>
+                </td>
+              </tr>
+
+              </tr>
+              
+              {% endfor %}
+
+
+              <tr>
+                <td colspan="6" class="actions">
+                  <div class="ot-cart-coupon">
+                    <input id="coupon-code" type="text" class="form-control" placeholder="Kupon Kodu..." />
+                    <input id="used_coupon" type="checkbox" style="display: none;"  />
+                    <button id="apply-coupon" type="button" class="ot-btn">Kupon Tətbiq Et</button>
+                  </div>
+                  <div>
+                    <p id="coupon-message" style="margin-top:8px; color:#008000;"></p>
+                  </div>
+                  <a href="{% url "shop:products" %}" class="ot-btn">Alış Verişə Davam</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
+        <div class="row justify-content-end">
+          <div class="col-md-8 col-lg-7 col-xl-6">
+            <h2 class="h4 summary-title">Ümumi Məbləğ</h2>
+            {% comment %} {% if request.user.customer.bonus  %} {% endcomment %}
+            
+            <div class="my-2">
+              <input 
+                type="checkbox" 
+                class="form-check-input" 
+                name="use_bonus" 
+                id="user-bonus"
+              >
+              <label class="form-check-label" for="user-bonus" style="font-size: 18px">
+                Hal hazırda <span id="bonus-amount">{{ request.user.customer.customer_bonus.bonus }}</span> AZN bonusunuz var. 
+                <span id="bonus-toggle-label" style="color: green; font-weight: 600">İstifadə et</span>
+              </label>
+            </div>
+
+            {% comment %} {% endif %} {% endcomment %}
+
+            <table class="cart_totals">
+              <tbody>
+                <tr>
+                  <td>Səbət Cəmi</td>
+                  <td><span class="amount" id="cart-subtotal"><bdi><span>{{ sum_price }}</span> AZN</bdi></span></td>
+                </tr>
+                <tr>
+                  <td>Çatdırılma</td>
+                  <td><span style="font-size: 16px; font-weight: 600">Çatdırılma qiyməti ünvana görə dəyişə bilir. <a href="">Detallarla Tanış Olun</a></span></td>
+                </tr>
+                <tr>
+                  <td>Bonus Endirimi</td>
+                  <td><span class="amount" id="cart-discount"><bdi><span>₼0</span></bdi></span></td>
+                </tr>
+                <tr>
+                  <td>Kupon Endirimi</td>
+                  <td><span class="amount" id="coupon-discount"><bdi><span>0.00 AZN</span></bdi></span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="order-total">
+                  <td>Yekun Məbləğ</td>
+                  <td><strong><span class="amount" id="cart-total"><bdi><span id="total-price">{{ end_price }}</span> AZN</bdi></span></strong></td>
+                </tr>
+              </tfoot>
+            </table>
+
+
+            <script>
+
+              {% comment %} Bonus istifade et ve geri al {% endcomment %}
+
+
+              document.addEventListener("DOMContentLoaded", function () {
+                const bonusCheckbox = document.getElementById("user-bonus");
+                if (bonusCheckbox) {
+                  bonusCheckbox.addEventListener("change", updateCartTotals);
+                }
+
+                // Səbət yenilənəndə də təzələ
+                document.querySelectorAll(".qty-input").forEach(input => {
+                  input.addEventListener("change", updateCartTotals);
+                });
+
+                // İlk açılışda da işləsin
+                updateCartTotals();
+              });
+
+
+
+
+
+
+              document.addEventListener("DOMContentLoaded", function () {
+                  updateCartTotals();
+                  // input dəyişəndə total və serverə göndər
+                  document.querySelectorAll(".qty-input").forEach(input => {
+                    input.addEventListener("input", function () {
+                      const quantity = parseInt(this.value);
+                      const itemId = this.dataset.itemId;
+                      const priceEl = this.closest("tr").querySelector(".price");
+                      const totalEl = document.getElementById(`total-${itemId}`);
+                      const unitPrice = parseFloat(priceEl.dataset.price);
+
+                      if (!isNaN(quantity) && quantity > 0) {
+                        const newTotal = (unitPrice * quantity).toFixed(2);
+                        totalEl.innerHTML = `<bdi>${newTotal} <span>AZN</span></bdi>`;
+
+                        sendQuantityToServer(this);
+                      }
+                    });
+                  });
+
+                  // + düyməsi
+                  document.querySelectorAll(".quantity-plus-c").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                      const input = this.closest(".quantity").querySelector(".qty-input");
+                      input.stepUp();
+                      input.dispatchEvent(new Event("input"));
+                      updateCartTotals()
+                    });
+                  });
+
+                  // − düyməsi
+                  document.querySelectorAll(".quantity-minus-c").forEach(btn => {
+                    btn.addEventListener("click", function () {
+                      const input = this.closest(".quantity").querySelector(".qty-input");
+                      input.stepDown();
+                      input.dispatchEvent(new Event("input"));
+                      updateCartTotals()
+                    });
+                  });
+
+                  // ✅ Serverə göndərmə funksiyası
+                  function sendQuantityToServer(inputEl) {
+                    const quantity = parseInt(inputEl.value);
+                    const itemId = inputEl.dataset.itemId;
+                    const url = inputEl.dataset.url;
+                    const csrf = inputEl.dataset.csrf;
+
+                    if (!url || !csrf || !itemId || isNaN(quantity) || quantity <= 0) return;
+
+                    fetch(url, {
+                      method: "POST",
+                      headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                        "X-CSRFToken": csrf
+                      },
+                      body: new URLSearchParams({
+                        item_id: itemId,
+                        quantity: quantity
+                      })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                    });
+                  }
+                });
+
+
+              function updateCartTotals() {
+                let subtotal = 0;
+
+                document.querySelectorAll(".qty-input").forEach(input => {
+                  const quantity = parseInt(input.value);
+                  const row = input.closest("tr");
+
+                  if (!row) return;
+                  const priceEl = row.querySelector(".price");
+                  if (!priceEl) return;
+
+                  const unitPrice = parseFloat(priceEl.dataset.price);
+                  if (!isNaN(quantity) && !isNaN(unitPrice)) {
+                    subtotal += quantity * unitPrice;
+                  }
+                });
+
+                const delivery = 0;
+                const bonusCheckbox = document.getElementById("user-bonus");
+                const bonusAmountRaw = document.getElementById("bonus-amount").innerText.replace(",", ".");
+                const bonusAmount = parseFloat(bonusAmountRaw) || 0;
+
+                let discount = 0;
+                if (bonusCheckbox && bonusCheckbox.checked) {
+                  discount = Math.min(bonusAmount, subtotal + delivery);
+                }
+
+                const total = subtotal + delivery - discount;
+
+                const formatPrice = (num) => `<bdi><span>${num.toFixed(2)} </span>AZN</bdi>`;
+
+                const subtotalEl = document.getElementById("cart-subtotal");
+                const deliveryEl = document.getElementById("cart-delivery");
+                const discountEl = document.getElementById("cart-discount");
+                const totalEl = document.getElementById("cart-total");
+                const discountValueEl = document.getElementById("discount");
+                const bonusToggleLabel = document.getElementById("bonus-toggle-label");
+
+                if (subtotalEl) subtotalEl.innerHTML = formatPrice(subtotal);
+                if (deliveryEl) deliveryEl.innerHTML = formatPrice(delivery);
+                if (discountEl) discountEl.innerHTML = formatPrice(discount);
+                if (totalEl) totalEl.innerHTML = formatPrice(total);
+
+                if (discountValueEl) discountValueEl.innerText = `₼${discount.toFixed(2)}`;
+                if (bonusToggleLabel) {
+                  if (discount > 0) {
+                    bonusToggleLabel.innerText = "Geri al";
+                    bonusToggleLabel.style.color = "red";
+                  } else {
+                    bonusToggleLabel.innerText = "İstifadə et";
+                    bonusToggleLabel.style.color = "green";
+                  }
+                }
+              }
+
+
+              document.addEventListener("DOMContentLoaded", function () {
+                const checkoutBtn = document.getElementById("checkout-btn");
+                const bonusCheckbox = document.getElementById("user-bonus");
+                const couponCheckbox = document.getElementById("used_coupon")
+                const couponCode = document.getElementById("coupon-code");
+                
+
+                checkoutBtn.addEventListener("click", function (e) {
+                  e.preventDefault();
+
+                  const isBonusUsed = bonusCheckbox && bonusCheckbox.checked ? "yes" : "no";
+                  const isCouponUsed = couponCheckbox && couponCheckbox.checked ? couponCode.value.trim() : "no";
+                  const baseUrl = this.getAttribute("href");
+                  const urlWithParam = `${baseUrl}?use_bonus=${isBonusUsed}&use_coupon=${isCouponUsed}`;
+
+                  window.location.href = urlWithParam;
+                });
+              });
+
+
+
+            </script>
+             <script>
+              document.addEventListener("DOMContentLoaded", function () {
+                const btn = document.getElementById("apply-coupon");
+                const input = document.getElementById("coupon-code");
+                const couponDiscountEl = document.getElementById("coupon-discount");
+                const totalPriceEl = document.getElementById("cart-total");
+
+                btn.addEventListener("click", async () => {
+                  const code = input.value.trim();
+
+                  if (!code) {
+                    toastr.warning("Zəhmət olmasa kupon kodu daxil edin.");
+                    return;
+                  }
+
+                  try {
+                    const response = await fetch("/auth/apply-coupon/?coupon_code=" + encodeURIComponent(code));
+                    const data = await response.json();
+
+                    if (data.success) {
+                      toastr.success(data.message, "Uğurlu");
+
+                      couponDiscountEl.innerHTML = `<bdi><span>${data.discount.toFixed(2)} AZN</span></bdi>`;
+                      totalPriceEl.textContent = data.new_total.toFixed(2) + ' ' + 'AZN';
+                      const usedCouponCheckbox = document.getElementById("used_coupon")
+                      usedCouponCheckbox.checked = true
+                    } else {
+                      toastr.error(data.message, "Xəta!!!");
+                      couponDiscountEl.innerHTML = `<bdi><span>0.00 AZN</span></bdi>`;
+                    }
+                  } catch (error) {
+                    toastr.error("Serverlə əlaqə zamanı xəta baş verdi.");
+                    console.error(error);
+                  }
+                });
+              });
+              </script>
+            <div class="wc-proceed-to-checkout mb-30">
+              <a href="{% url 'user:checkout' %}" id="checkout-btn" class="ot-btn">Sifariş Et</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+   
+
+{% endblock main %}

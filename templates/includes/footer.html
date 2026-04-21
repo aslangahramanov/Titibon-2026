@@ -1,0 +1,207 @@
+{% load static %}
+
+
+<footer
+class="footer-wrapper footer-layout1"
+data-bg-src="{% static "" %}assets/img/bg/footer_bg_1.png">
+<div class="footer-shape1 pulse">
+  <img
+    src="{% static "" %}assets/img/shape/footer-shape1.png"
+    alt="img"
+    data-cue="slideInUp"
+  />
+</div>
+<div class="container">
+  <div class="footer-top">
+    <div class="footer-contact-wrap">
+      <div class="footer-contact" data-cue="slideInUp">
+        <div class="box-icon">
+          <img src="{% static "" %}assets/img/icon/phone.svg" alt="icon" />
+        </div>
+        <div class="media-body">
+          <p class="box-label">Bizimlə Əlaqə</p>
+          <h4 class="box-title">
+            <a href="tel:{{static_info.phone}}">{{static_info.phone}}</a>
+          </h4>
+        </div>
+      </div>
+      <div class="footer-contact" data-cue="slideInUp">
+        <div class="box-icon" data-theme-color="#FE5A86">
+          <img src="{% static "" %}assets/img/icon/email.svg" alt="icon" />
+        </div>
+        <div class="media-body">
+          <p class="box-label">Təklif və İradınızı Bildirin</p>
+          <h4 class="box-title">
+            <a href="mailto:{{static_info.email}}">{{static_info.email}}</a>
+          </h4>
+        </div>
+      </div>
+      <div class="footer-contact" data-cue="slideInUp">
+        <div class="box-icon" data-theme-color="#FC800A">
+          <img src="{% static "" %}assets/img/icon/time.svg" alt="icon" />
+        </div>
+        <div class="media-body">
+          <p class="box-label">İş Saatlarımız</p>
+          <h4 class="box-title">{{static_info.work_time}}</h4>
+        </div>
+      </div>
+      <div class="footer-contact" data-cue="slideInUp">
+        <div class="box-icon" data-theme-color="#16C4E3">
+          <img src="{% static "" %}assets/img/icon/location.svg" alt="icon" />
+        </div>
+        <div class="media-body">
+          <p class="box-label">Ünvanımız</p>
+          <h4 class="box-title">{{static_info.address}}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="widget-area">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-md-6 col-xl-auto" data-cue="slideInUp">
+        <div class="widget footer-widget">
+          <div class="ot-widget-about">
+            <div class="about-logo">
+              <a href="index.html"
+                ><img style="width: 250px;" src="{{static_info.footer_logo.url}}" alt="Titibon"
+              /></a>
+            </div>
+            <p class="about-text">
+              {{static_info.footer_slogan}}
+            </p>
+            <div class="ot-social">
+              {% if social_media.facebook %}
+
+                <a target="_blank" href="{{social_media.facebook}}"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.instagram %}
+
+              <a target="_blank" href="{{social_media.instagram}}"
+              ><i class="fab fa-instagram"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.whatsapp %}
+
+              <a target="_blank" href="{{social_media.whatsapp}}"
+              ><i class="fab fa-whatsapp"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.x %}
+
+              <a target="_blank" href="{{social_media.x}}"
+              ><i class="fab fa-twitter"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.tiktok %}
+
+              <a target="_blank" href="{{social_media.tiktok}}"
+              ><i class="fab fa-tiktok"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.telegram %}
+
+              <a target="_blank" href="{{social_media.telegram}}"
+              ><i class="fab fa-telegram"></i
+              ></a>
+              
+              {% endif %}
+
+            </div>
+          </div>
+        </div>
+      </div>
+       <div class="col-md-6 col-xl-auto" data-cue="slideInUp">
+        <div class="widget widget_nav_menu footer-widget">
+          <h3 class="widget_title">Naviqasiya</h3>
+          <div class="menu-all-pages-container">
+            <ul class="menu">
+              <li><a href="{% url "info:home" %}">Ana Səhifə</a></li>
+              <li><a href="{% url "info:about" %}">Haqqımızda</a></li>
+              <li><a href="{% url "info:contact" %}">Əlaqə</a></li>
+              <li><a href="{% url "shop:products" %}">Məhsullar</a></li>
+              <li><a href="{% url "shop:products" %}?category=outlet">Outlet</a></li>
+              <li><a href="">Bloq</a></li>
+              <li><a href="">Vakansiyalar</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-auto" data-cue="slideInUp">
+        <div class="widget widget_nav_menu footer-widget">
+          <h3 class="widget_title">Müştəri Xidmətləri</h3>
+          <div class="menu-all-pages-container">
+            <ul class="menu">
+              <li><a href="{% url "info:contact" %}">Bizimlə Əlaqə</a></li>
+              <li><a href="">Çatdırılma</a></li>
+              <li><a href="{% url "info:faq" %}">Tez Tez Verilən Suallar</a></li>
+              <li><a href="">Şərtlər və Qaydalar</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-auto" data-cue="slideInUp">
+        <div class="widget widget_nav_menu footer-widget">
+          <h3 class="widget_title">Hesab Əməliyyatları</h3>
+          <div class="menu-all-pages-container">
+            <ul class="menu">
+              <li><a href="">Hesabım</a></li>
+              <li><a href="{% url "user:wishlist" %}">İstək Listi</a></li>
+              <li><a href="">Müqayisə</a></li>
+              <li><a href="{% url "user:cart" %}">Səbət</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-auto" data-cue="slideInUp">
+        <div class="widget footer-widget">
+          <h3 class="widget_title">Yeniliklərdən Xəbərdar Ol</h3>
+          <div class="newsletter-widget">
+            <p class="footer-text">
+              Yeniliklərdən anında xəbərdar olmaq üçün abunə olun!
+            </p>
+            <form action="#" class="newsletter-form">
+              <div class="form-group">
+                <input
+                  class="form-control"
+                  type="email"
+                  placeholder="E-poçt daxil edin..."
+                  required=""
+                />
+              </div>
+              <button type="submit" class="icon-btn">
+                <i class="fal fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="copyright-wrap bg-theme">
+  <div class="container text-center">
+    <div class="row gy-3 justify-content-between align-items-center">
+      <div class="col-md-auto" data-cue="slideInUp">
+        <p class="copyright-text">
+          <i class="fal fa-copyright"></i> Copyright 2025
+          <a target="blank" href="https://marcode.az">Marcode Media</a>. Müəllif Hüquqları Qorunur.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+</footer>

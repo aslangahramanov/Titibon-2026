@@ -1,0 +1,742 @@
+{% extends "base.html" %}
+
+
+{% block main %}
+
+
+<style>
+  .ot-pagination ul li.active a {
+    background: #679EC7;
+    color: white;
+}
+</style>
+
+
+
+<div style="height: 280px;"
+class="breadcumb-wrapper"
+data-bg-src="{% if static_info.breadcrumb_image %}{{static_info.breadcrumb_image.url}}{% endif %}">
+<div class="container">
+  {% comment %} <div class="breadcumb-content">
+    <h1 class="breadcumb-title" data-cue="slideInUp">Məhsullarımız</h1>
+    <ul class="breadcumb-menu">
+      <li data-cue="slideInUp" data-delay="100">
+        <a href="index.html">Ana Səhifə</a>
+      </li>
+      <li class="separator">›</li> <!-- Ox simvolu -->
+      <li data-cue="slideInUp" data-delay="100">Məhsullarımız</li>
+    </ul>
+  </div> {% endcomment %}
+  
+</div>
+</div>
+<section class="mt-50 space-extra-bottom" id="blog-sec">
+<div class="container">
+  <div class="row justify-content-center flex-row-reverse">
+    <div class="col-xl-9 col-lg-8">
+      <div class="ot-sort-bar">
+        <div
+          class="row justify-content-md-between justify-content-center align-items-center"
+        >
+          <div class="col-auto">
+            <p class="woocommerce-result-count">
+              Tapılan Məhsul Sayı: {{product_count}}
+            </p>
+          </div>
+          <div class="col-auto">
+            <div class="sort-bar-ordering-wrap">
+              <form id="orderby-form" action={% url "shop:products" %} method="GET" class="woocommerce-ordering">
+                <select
+                  name="orderby"
+                  class="orderby"
+                  aria-label="Shop order"
+                >
+                  <option value="menu_order">
+                    Standart Sıralama
+                  </option>
+                  <option value="asc-price">
+                    Qiymət (Azdan - Çoxa)
+                  </option>
+                  <option value="desc-price">
+                    Qiymət (Çoxdan - Aza)
+                  </option>
+                  <option value="latest">
+                    Ən Son Məhsullar
+                  </option>
+                  <option value="old">
+                    Ən Köhnə Məhsullar
+                  </option>
+                  <option value="asc-alpha">
+                    Alfabetik Sira ile (A-Z)
+                  </option>
+                  <option value="desc-alpha">
+                    Alfabetik Sira ile (Z-A)
+                  </option>
+                  <option value="discounted">
+                    Endirimli Məhsullar
+                  </option>
+                </select>
+
+
+              </form>
+
+              <div class="nav" role="tablist">
+                <a
+                  href="#"
+                  id="tab-shop-list"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tab-list"
+                  role="tab"
+                  aria-controls="tab-list"
+                  aria-selected="false"
+                  ><i class="fa-solid fa-list"></i
+                ></a>
+                <a
+                  class="active"
+                  href="#"
+                  id="tab-shop-grid"
+                  data-bs-toggle="tab"
+                  data-bs-target="#tab-grid"
+                  role="tab"
+                  aria-controls="tab-grid"
+                  aria-selected="true"
+                  ><i class="fas fa-th"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="nav-tabContent">
+        <div
+          class="tab-pane fade active show"
+          id="tab-grid"
+          role="tabpanel"
+          aria-labelledby="tab-shop-grid"
+        >
+          <div class="row gy-30">
+
+          {% for product in products %}
+
+          <div class="col-xxl-3 col-md-6">
+
+            {% include "partials/product-card-grid.html" %}
+
+          </div>
+
+
+          {% endfor %}
+
+          </div>
+            <div class="ot-pagination text-center mt-40">
+            <ul>
+
+            {% if page.has_previous %}
+            <li>
+            <a class="page-nav-wrapper"
+            href="?page={{ page.previous_page_number }}&{{ context_query }}">
+            Əvvəlki
+            </a>
+            </li>
+            {% else %}
+            <li class="disabled"><a class="page-nav-wrapper">Əvvəlki</a></li>
+            {% endif %}
+
+
+            {% for num in page.paginator.page_range %}
+            {% if num == page.number or num == page.number|add:1 or num == page.number|add:2 %}
+            {% if num <= page.paginator.num_pages|add:-2 %}
+
+            {% if num == page.number %}
+            <li class="active">
+            <a href="?page={{ num }}&{{ context_query }}">{{ num }}</a>
+            </li>
+            {% else %}
+            <li>
+            <a href="?page={{ num }}&{{ context_query }}">{{ num }}</a>
+            </li>
+            {% endif %}
+
+            {% endif %}
+            {% endif %}
+            {% endfor %}
+
+
+            {% if page.number|add:2 < page.paginator.num_pages|add:-1 %}
+            <li><a href="#"><i class="fas fa-ellipsis"></i></a></li>
+            {% endif %}
+
+
+            {% if page.paginator.num_pages > 1 %}
+            <li>
+            <a href="?page={{ page.paginator.num_pages|add:-1 }}&{{ context_query }}">
+            {{ page.paginator.num_pages|add:-1 }}
+            </a>
+            </li>
+
+            <li>
+            <a href="?page={{ page.paginator.num_pages }}&{{ context_query }}">
+            {{ page.paginator.num_pages }}
+            </a>
+            </li>
+            {% endif %}
+
+
+            {% if page.has_next %}
+            <li>
+            <a class="page-nav-wrapper"
+            href="?page={{ page.next_page_number }}&{{ context_query }}">
+            Sonrakı
+            </a>
+            </li>
+            {% else %}
+            <li class="disabled"><a class="page-nav-wrapper">Sonrakı</a></li>
+            {% endif %}
+
+            </ul>
+            </div>
+        </div>
+        <div
+          class="tab-pane fade"
+          id="tab-list"
+          role="tabpanel"
+          aria-labelledby="tab-shop-list"
+        >
+          <div class="row gy-30">
+
+          {% for product in products %}
+
+
+            {% include "partials/product-card-list.html" %}
+
+          
+          {% endfor %}
+
+          </div>
+          <div class="ot-pagination text-center mt-40">
+            <ul>
+              {% if page.has_previous %}
+                <li><span class="page-nav-wrapper"><a href="?page={{ page.previous_page_number }}" data-cue="slideInUp">Əvvəlki</a></span></li>
+              {% else %}
+                <li class="disabled"><span class="page-nav-wrapper">Əvvəlki</span></li>
+              {% endif %}
+          
+              {# current | current+1 | current+2 #}
+              {% for num in page.paginator.page_range %}
+                {% if num == page.number or num == page.number|add:1 or num == page.number|add:2 %}
+                  {% if num <= page.paginator.num_pages|add:-2 %}
+                    <li class="{% if num == page.number %}active{% endif %}">
+                      <a href="?page={{ num }}" data-cue="slideInUp">{{ num }}</a>
+                    </li>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+          
+              {# Ellipsis yalnız əgər current+2 < last-1 olarsa göstərilir #}
+              {% if page.number|add:2 < page.paginator.num_pages|add:-1 %}
+                <li><a href="#" data-cue="slideInUp"><i class="fas fa-ellipsis"></i></a></li>
+              {% endif %}
+          
+              {# Last 2 pages: last-1 və last #}
+              {% with last=page.paginator.num_pages %}
+              {% with last_minus_one=last|add:-1 %}
+
+              {% if page.number <= last|add:-2 %}
+              <li class="{% if page.number == last_minus_one %}active{% endif %}">
+                <a href="?page={{ last_minus_one }}" data-cue="slideInUp">
+                  {{ last_minus_one }}
+                </a>
+              </li>
+
+              <li class="{% if page.number == last %}active{% endif %}">
+                <a href="?page={{ last }}" data-cue="slideInUp">
+                  {{ last }}
+                </a>
+              </li>
+              {% endif %}
+
+              {% endwith %}
+              {% endwith %}
+            </ul>
+          </div>
+          
+          
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .subcategories {
+        margin-top: 10px;
+        margin-left: 20px;
+        list-style: none;
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+      }
+
+      .subcategories li {
+        padding: 5px 0;
+        font-size: 14px;
+        color: #444;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .category-checkbox:checked + label {
+        font-weight: 700;
+      }
+
+      .subcategories li {
+        padding: 4px 0 4px 12px;
+        font-size: 14px;
+        border-left: 2px solid #ddd;
+        margin-left: 10px;
+      }
+
+
+      .category-label {
+        font-weight: 600;
+        cursor: pointer;
+        padding: 5px 0;
+      }
+
+      .category-item.active > .category-label {
+        font-weight: 800;
+      }
+
+      .subcategories {
+        display: none;
+        margin-left: 16px;
+        margin-top: 6px;
+        list-style: none;
+      }
+
+      .subcategories li {
+        font-size: 14px;
+        padding: 4px 0;
+        margin-left: 10px;
+        border-left: 2px solid #ddd;
+        padding-left: 10px;
+      }
+
+    </style>
+
+    <div class="col-xl-3 col-lg-4 sidebar-wrap">
+      <form action="" method="GET">
+        <aside class="sidebar-area">
+            <div class="widget widget_categories2" data-cue="slideInUp">
+              <h3 class="widget_title filter-toggle">Kateqoriya Filteri <span class="filter-arrow">+</span></h3>
+              <ul class="filter-content">
+                {% for category in categories %}
+                <li class="category-item" data-slug="{{ category.slug }}" data-id="{{ category.pk }}">
+                  <div class="category-label">{{ category.name }}</div>
+                  <span class="category-number">({{ category.product_count }})</span>
+
+                  <!-- Alt kateqoriyalar burada gələcək -->
+                  <ul class="subcategories" id="subcat-{{ category.pk }}"></ul>
+                </li>
+                {% endfor %}
+              </ul>
+
+            </div>
+
+            <script>
+              document.addEventListener("DOMContentLoaded", () => {
+
+                /* =========================
+                  1️⃣ ORDER BY SUBMIT
+                ========================== */
+                const orderSelect = document.querySelector('select[name="orderby"]');
+                if (orderSelect) {
+                  orderSelect.addEventListener("change", function () {
+                    document.getElementById("orderby-form").submit();
+                  });
+                }
+
+
+                /* =========================
+                  2️⃣ CATEGORY + SUBCATEGORY
+                ========================== */
+
+                const params = new URLSearchParams(window.location.search);
+                const selectedSubCats = params.getAll("sub-cat");
+
+                console.log("Seçilmiş sub-kateqoriyalar:", selectedSubCats);
+
+                document.querySelectorAll(".category-label").forEach(label => {
+
+                  label.addEventListener("click", async function () {
+
+                    const parentLi = this.closest(".category-item");
+                    const categorySlug = parentLi.dataset.slug;
+                    const categoryId = parentLi.dataset.id;
+                    const subcatContainer = document.getElementById(`subcat-${categoryId}`);
+
+                    // Açıqdırsa bağla
+                    if (parentLi.classList.contains("active")) {
+                      parentLi.classList.remove("active");
+                      subcatContainer.style.display = "none";
+                      return;
+                    }
+
+                    // Digərlərini bağla
+                    document.querySelectorAll(".category-item").forEach(item => {
+                      item.classList.remove("active");
+                      const sub = item.querySelector(".subcategories");
+                      if (sub) sub.style.display = "none";
+                    });
+
+                    // Əgər artıq yüklənibsə
+                    if (subcatContainer.dataset.loaded === "true") {
+                      subcatContainer.style.display = "block";
+                      parentLi.classList.add("active");
+                      return;
+                    }
+
+                    // Fetch
+                    const response = await fetch(`/shop/get-subcategories/${categorySlug}/`);
+                    const data = await response.json();
+
+                    subcatContainer.innerHTML = "";
+
+                    data.subcategories.forEach(subcat => {
+
+                      const li = document.createElement("li");
+
+                      const input = document.createElement("input");
+                      input.type = "checkbox";
+                      input.name = "sub-cat";
+                      input.value = subcat.slug;
+                      input.id = `subcat${subcat.id}`;
+
+                      // URL-də varsa checked et
+                      if (selectedSubCats.includes(subcat.slug)) {
+                        input.checked = true;
+                        parentLi.classList.add("active");
+                        subcatContainer.style.display = "block";
+                      }
+
+                      const label = document.createElement("label");
+                      label.setAttribute("for", `subcat${subcat.id}`);
+                      label.innerHTML = `${subcat.name} <span class="checkmark"></span>`;
+
+                      li.appendChild(input);
+                      li.appendChild(label);
+                      subcatContainer.appendChild(li);
+                    });
+
+                    subcatContainer.dataset.loaded = "true";
+                    subcatContainer.style.display = "block";
+                    parentLi.classList.add("active");
+                  });
+
+                });
+
+
+                /* =========================
+                  3️⃣ PAGE LOADDA AUTO AÇMA
+                ========================== */
+
+                if (selectedSubCats.length > 0) {
+                  document.querySelectorAll(".category-item").forEach(async item => {
+
+                    const categorySlug = item.dataset.slug;
+                    const categoryId = item.dataset.id;
+                    const subcatContainer = document.getElementById(`subcat-${categoryId}`);
+
+                    const response = await fetch(`/shop/get-subcategories/${categorySlug}/`);
+                    const data = await response.json();
+
+                    let hasMatch = false;
+
+                    data.subcategories.forEach(subcat => {
+                      if (selectedSubCats.includes(subcat.slug)) {
+                        hasMatch = true;
+                      }
+                    });
+
+                    if (hasMatch) {
+                      item.querySelector(".category-label").click();
+                    }
+
+                  });
+                }
+
+              });
+              </script>
+
+              <style>
+                .filter-content{
+                  max-height:0;
+                  overflow:hidden;
+                  transition:max-height .4s ease;
+                  }
+
+                  .widget.open .filter-content{
+                  max-height: 400px;
+                  overflow-y: auto;
+                  padding-right: 15px;
+                  }
+
+                  .filter-toggle{
+                  cursor:pointer;
+                  display:flex;
+                  justify-content:space-between;
+                  align-items:center;
+                  }
+
+                  .filter-arrow{
+                  transition:transform .3s ease;
+                  }
+
+                  .widget.open .filter-arrow{
+                  transform:rotate(45deg);
+                  }
+              </style>
+
+
+
+            <div class="widget widget_categories2" data-cue="slideInUp">
+              <h3 class="widget_title filter-toggle">Marka Filteri<span class="filter-arrow">+</span></h3>
+              <ul class="filter-content">
+                {% for brand in brands %}
+                
+                <li>
+                  <input
+                    id="brand{{brand.pk}}"
+                    name="brand"
+                    type="checkbox"
+                    value="{{brand.slug}}"
+                    {% if brand.slug in filter_brands %}checked{% endif %}
+                  />
+                  <label for="brand{{brand.pk}}"
+                    >{{brand.name}} <span class="checkmark"></span
+                  ></label>
+                  </li>
+                
+                {% endfor %}
+              </ul>
+            </div>
+            {% comment %} <div class="widget widget_price_filter" data-cue="slideInUp">
+              <h4 class="widget_title">Qiymət Filteri</h4>
+              <div class="price_slider_wrapper">
+                <div class="price_slider"></div>
+                <div class="price_label">
+                  Qiymət Aralığı: <span class="from">0 AZN</span> -
+                  <span class="to">70 AZN</span>
+                </div>
+              </div>
+            </div> {% endcomment %}
+            <style>
+              .price_filter_inline {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+              }
+
+              .price_filter_inline input[type="number"] {
+                width: 80px;
+                padding: 4px 6px;
+                font-size: 14px;
+              }
+
+              .price_filter_inline button {
+                padding: 6px 10px;
+                font-size: 14px;
+              }
+            </style>
+            {% comment %} <div class="widget widget_categories2" data-cue="slideInUp">
+              <h3 class="widget_title">Yaş Filteri</h3>
+              <ul>
+                {% for age in ages %}
+                
+                <li>
+                  <input
+                    id="age{{age.pk}}"
+                    name="age"
+                    type="checkbox"
+                    value="{{age.pk}}"
+                    {% if age.pk|stringformat:"s" in filter_ages %}checked{% endif %}
+                  />
+                  <label for="age{{age.pk}}"
+                    >{{age.title}}<span class="checkmark"></span
+                  ></label>
+                  <span class="category-number">({{age.product_count}})</span>
+                </li>
+                
+                {% endfor %}
+              </ul>
+            </div> {% endcomment %}
+
+            <style>
+              .color-circle {
+                display: inline-block;
+                width: 14px;
+                height: 14px;
+                border-radius: 50%;
+                margin-right: 6px;
+                border: 1px solid #ccc; /* isteğe bağlı çərçivə */
+                vertical-align: middle;
+                }
+
+            </style>
+
+            <!-- <div class="widget widget_categories2" data-cue="slideInUp">
+              <h3 class="widget_title">Rəng Filteri</h3>
+              <ul>
+                {% for color in colors %}
+                
+                <li>
+                  <input
+                    id="color{{color.pk}}"
+                    name="color"
+                    type="checkbox"
+                    value="{{color.pk}}"
+                    {% if color.pk|stringformat:"s" in filter_colors %}checked{% endif %}
+                  />
+                  <label for="color{{color.pk}}">
+                      <span class="color-circle" style="background-color: {{ color.color }}"></span>
+                      {{ color.title }}
+                      <span class="checkmark"></span>
+                    </label>
+                    <span class="category-number">({{ color.product_count }})</span>
+                </li>
+                
+                {% endfor %}
+              </ul>
+            </div> -->
+            <div class="widget widget_price_filter" data-cue="slideInUp">
+              <h4 class="widget_title">Qiymət Filteri</h4>
+              <div class="price_slider_wrapper price_filter_inline">
+                <label for="price-min-input">₼</label>
+                <input type="number" id="price-min-input" name="price_min" min="0" max="20000" step="1" placeholder="Min" value={{min_price}}>
+
+                <span>–</span>
+
+                <label for="price-max-input">₼</label>
+                <input type="number" id="price-max-input" name="price_max" min="0" max="10000" step="1" placeholder="Max" value={{max_price}}>
+              </div>
+              </div>
+            
+            {% comment %} <div class="widget widget_categories2" data-cue="slideInUp">
+              <h3 class="widget_title">Ölçü Filteri</h3>
+              <div class="widget-size-wrap">
+                {% for size in sizes %}
+                
+                <a href="#">{{size.value}}</a> 
+                
+                {% endfor %}
+              </div>
+            </div> {% endcomment %}
+            {% comment %} <div class="widget widget_categories2" data-cue="slideInUp">
+              <h3 class="widget_title">Reytinq Filteri</h3>
+              <ul>
+                <li class="product-rating">
+                  <input
+                    id="rating-check1"
+                    name="rating-check1"
+                    type="checkbox"
+                    checked="checked"
+                  />
+                  <label for="rating-check1"
+                    ><span class="rating"
+                      ><i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i> </span
+                    >5 only <span class="checkmark"></span
+                  ></label>
+                </li>
+                <li class="product-rating">
+                  <input
+                    id="rating-check2"
+                    name="rating-check2"
+                    type="checkbox"
+                  />
+                  <label for="rating-check2"
+                    ><span class="rating"
+                      ><i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i> </span
+                    >4 & up <span class="checkmark"></span
+                  ></label>
+                </li>
+                <li class="product-rating">
+                  <input
+                    id="rating-check3"
+                    name="rating-check3"
+                    type="checkbox"
+                  />
+                  <label for="rating-check3"
+                    ><span class="rating"
+                      ><i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i> <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i> </span
+                    >3 & up <span class="checkmark"></span
+                  ></label>
+                </li>
+                <li class="product-rating">
+                  <input
+                    id="rating-check4"
+                    name="rating-check4"
+                    type="checkbox"
+                  />
+                  <label for="rating-check4"
+                    ><span class="rating"
+                      ><i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i> <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i> </span
+                    >2 & up <span class="checkmark"></span
+                  ></label>
+                </li>
+                <li class="product-rating">
+                  <input
+                    id="rating-check5"
+                    name="rating-check5"
+                    type="checkbox"
+                  />
+                  <label for="rating-check5"
+                    ><span class="rating"
+                      ><i class="fas fa-star"></i>
+                      <i class="far fa-star"></i> <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i> </span
+                    >1 & up <span class="checkmark"></span
+                  ></label>
+                </li>
+              </ul>
+            </div> {% endcomment %}
+            
+        </aside>
+      <button type="submit" class="button ot-btn">Filter</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<script>
+  document.querySelectorAll(".filter-toggle").forEach(toggle => {
+
+    toggle.addEventListener("click", () => {
+
+    const widget = toggle.closest(".widget");
+
+    widget.classList.toggle("open");
+
+    });
+
+    });
+</script>
+
+
+
+{% endblock main %}

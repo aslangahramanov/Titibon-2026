@@ -1,0 +1,298 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+
+
+
+<div class="account-space py-5 my-5">
+  <div class="container">
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'error' %}
+            <div class="alert alert-danger">{{ message }}</div>
+            {% elif message.tags == 'success' %}
+            <div class="alert alert-success">{{ message }}</div>
+            {% elif message.tags == 'warning' %}
+            <div class="alert alert-warning">{{ message }}</div>
+            {% elif message.tags == 'info' %}
+            <div class="alert alert-info">{{ message }}</div>
+            {% else %}
+            <div class="alert alert-secondary">{{ message }}</div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <!-- Başlıq və istifadəçi məlumatı -->
+    <div class="text-center mb-5">
+      <h4 class="fw-bold">Salam, {{request.user.get_full_name}} </h4>
+      <p style="font-size: 20px">Cashback balansınız: <strong style="color: #679EC7">{{customerbonus.bonus}} ₼</strong></p>
+    </div>
+
+    <div class="row gy-5">
+      <!-- Hesab məlumatları formu -->
+      <div class="col-md-6">
+        <h5 class="mb-3 fw-bold">Hesab Məlumatları</h5>
+        <form method="POST" action="{% url "user:update-account" %}">
+            {% csrf_token %}
+          <div class="form-group mb-3">
+            <label for="first_name">Ad <span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="first_name" value="{{request.user.first_name}}" required>
+          </div>
+          <div class="form-group mb-3">
+            <label for="last_name">Soyad <span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="last_name" value="{{request.user.last_name}}" required>
+          </div>
+          <div class="form-group mb-3">
+            <label for="father_name">Ata adı</label>
+            <input type="text" class="form-control" name="father_name" value="{% if request.user.customer.father_name %}{{request.user.customer.father_name}}{% endif %}">
+          </div>
+          <div class="form-group mb-3">
+            <label for="email">Email</label>
+            <input type="email" class="form-control" name="email" value="{% if request.user.email %}{{request.user.email}}{% endif %}" required>
+          </div>
+            <div class="form-group mb-3">
+            <label for="birthdate">Doğum tarixi</label>
+            <input
+                type="date"
+                class="form-control"
+                name="birthdate"
+                id="birthdate"
+                value="{{ request.user.customer.birth_date|date:'Y-m-d' }}"
+            >
+            </div>
+
+          <div class="form-group mb-3">
+            <label for="gender">Cinsi</label>
+            <select class="form-control" name="gender" required>
+                <option value="">Seçin</option>
+                <option value="Kişi" {% if request.user.customer.gender == "Kişi" %}selected{% endif %}>Kişi</option>
+                <option value="Qadın" {% if request.user.customer.gender == "Qadın" %}selected{% endif %}>Qadın</option>
+            </select>
+         </div>
+          <div class="text" style="margin-top: 30px">
+            <button class="ot-btn btn-sm px-4" type="submit">
+            Hesab Məlumatlarını Yenilə <i class="fas fa-arrow-right ms-2"></i>
+          </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Çatdırılma məlumatları formu -->
+      <div class="col-md-6">
+        <h5 class="mb-3 fw-bold">Çatdırılma Məlumatları</h5>
+        <form method="POST" action="{% url "user:update-account-info" %}">
+            {% csrf_token %}
+            <div class="form-group mb-3">
+            <label for="country">Ölkə <span style="color: red">*</span></label>
+            <select class="form-control" name="country" value="{% if request.user.customer.info.country %}{{request.user.customer.info.country}}{% endif %}" required>
+                <option selected value="Azərbaycan">Azərbaycan</option>
+            </select>
+         </div>
+         <div class="form-group mb-3">
+            <label for="city">Şəhər <span style="color: red">*</span></label>
+            <select class="form-control" name="city" required>
+                <option value="">Şəhər seçin</option>
+
+                <option value="Abşeron" {% if request.user.customer.info.city == "Abşeron" %}selected{% endif %}>Abşeron</option>
+                <option value="Ağcabədi" {% if request.user.customer.info.city == "Ağcabədi" %}selected{% endif %}>Ağcabədi</option>
+                <option value="Ağdam" {% if request.user.customer.info.city == "Ağdam" %}selected{% endif %}>Ağdam</option>
+                <option value="Ağdaş" {% if request.user.customer.info.city == "Ağdaş" %}selected{% endif %}>Ağdaş</option>
+                <option value="Ağstafa" {% if request.user.customer.info.city == "Ağstafa" %}selected{% endif %}>Ağstafa</option>
+                <option value="Ağsu" {% if request.user.customer.info.city == "Ağsu" %}selected{% endif %}>Ağsu</option>
+                <option value="Astara" {% if request.user.customer.info.city == "Astara" %}selected{% endif %}>Astara</option>
+                <option value="Bakı" {% if request.user.customer.info.city == "Bakı" %}selected{% endif %}>Bakı</option>
+                <option value="Balakən" {% if request.user.customer.info.city == "Balakən" %}selected{% endif %}>Balakən</option>
+                <option value="Bərdə" {% if request.user.customer.info.city == "Bərdə" %}selected{% endif %}>Bərdə</option>
+                <option value="Beyləqan" {% if request.user.customer.info.city == "Beyləqan" %}selected{% endif %}>Beyləqan</option>
+                <option value="Biləsuvar" {% if request.user.customer.info.city == "Biləsuvar" %}selected{% endif %}>Biləsuvar</option>
+                <option value="Cəbrayıl" {% if request.user.customer.info.city == "Cəbrayıl" %}selected{% endif %}>Cəbrayıl</option>
+                <option value="Cəlilabad" {% if request.user.customer.info.city == "Cəlilabad" %}selected{% endif %}>Cəlilabad</option>
+                <option value="Daşkəsən" {% if request.user.customer.info.city == "Daşkəsən" %}selected{% endif %}>Daşkəsən</option>
+                <option value="Füzuli" {% if request.user.customer.info.city == "Füzuli" %}selected{% endif %}>Füzuli</option>
+                <option value="Gədəbəy" {% if request.user.customer.info.city == "Gədəbəy" %}selected{% endif %}>Gədəbəy</option>
+                <option value="Gəncə" {% if request.user.customer.info.city == "Gəncə" %}selected{% endif %}>Gəncə</option>
+                <option value="Goranboy" {% if request.user.customer.info.city == "Goranboy" %}selected{% endif %}>Goranboy</option>
+                <option value="Göyçay" {% if request.user.customer.info.city == "Göyçay" %}selected{% endif %}>Göyçay</option>
+                <option value="Göygöl" {% if request.user.customer.info.city == "Göygöl" %}selected{% endif %}>Göygöl</option>
+                <option value="Hacıqabul" {% if request.user.customer.info.city == "Hacıqabul" %}selected{% endif %}>Hacıqabul</option>
+                <option value="İmişli" {% if request.user.customer.info.city == "İmişli" %}selected{% endif %}>İmişli</option>
+                <option value="İsmayıllı" {% if request.user.customer.info.city == "İsmayıllı" %}selected{% endif %}>İsmayıllı</option>
+                <option value="Kəlbəcər" {% if request.user.customer.info.city == "Kəlbəcər" %}selected{% endif %}>Kəlbəcər</option>
+                <option value="Kürdəmir" {% if request.user.customer.info.city == "Kürdəmir" %}selected{% endif %}>Kürdəmir</option>
+                <option value="Laçın" {% if request.user.customer.info.city == "Laçın" %}selected{% endif %}>Laçın</option>
+                <option value="Lənkəran" {% if request.user.customer.info.city == "Lənkəran" %}selected{% endif %}>Lənkəran</option>
+                <option value="Lerik" {% if request.user.customer.info.city == "Lerik" %}selected{% endif %}>Lerik</option>
+                <option value="Masallı" {% if request.user.customer.info.city == "Masallı" %}selected{% endif %}>Masallı</option>
+                <option value="Mingəçevir" {% if request.user.customer.info.city == "Mingəçevir" %}selected{% endif %}>Mingəçevir</option>
+                <option value="Naftalan" {% if request.user.customer.info.city == "Naftalan" %}selected{% endif %}>Naftalan</option>
+                <option value="Naxçıvan" {% if request.user.customer.info.city == "Naxçıvan" %}selected{% endif %}>Naxçıvan</option>
+                <option value="Neftçala" {% if request.user.customer.info.city == "Neftçala" %}selected{% endif %}>Neftçala</option>
+                <option value="Oğuz" {% if request.user.customer.info.city == "Oğuz" %}selected{% endif %}>Oğuz</option>
+                <option value="Ordubad" {% if request.user.customer.info.city == "Ordubad" %}selected{% endif %}>Ordubad</option>
+                <option value="Qax" {% if request.user.customer.info.city == "Qax" %}selected{% endif %}>Qax</option>
+                <option value="Qazax" {% if request.user.customer.info.city == "Qazax" %}selected{% endif %}>Qazax</option>
+                <option value="Qəbələ" {% if request.user.customer.info.city == "Qəbələ" %}selected{% endif %}>Qəbələ</option>
+                <option value="Qobustan" {% if request.user.customer.info.city == "Qobustan" %}selected{% endif %}>Qobustan</option>
+                <option value="Quba" {% if request.user.customer.info.city == "Quba" %}selected{% endif %}>Quba</option>
+                <option value="Qubadlı" {% if request.user.customer.info.city == "Qubadlı" %}selected{% endif %}>Qubadlı</option>
+                <option value="Qusar" {% if request.user.customer.info.city == "Qusar" %}selected{% endif %}>Qusar</option>
+                <option value="Saatlı" {% if request.user.customer.info.city == "Saatlı" %}selected{% endif %}>Saatlı</option>
+                <option value="Sabirabad" {% if request.user.customer.info.city == "Sabirabad" %}selected{% endif %}>Sabirabad</option>
+                <option value="Salyan" {% if request.user.customer.info.city == "Salyan" %}selected{% endif %}>Salyan</option>
+                <option value="Samux" {% if request.user.customer.info.city == "Samux" %}selected{% endif %}>Samux</option>
+                <option value="Sədərək" {% if request.user.customer.info.city == "Sədərək" %}selected{% endif %}>Sədərək</option>
+                <option value="Şabran" {% if request.user.customer.info.city == "Şabran" %}selected{% endif %}>Şabran</option>
+                <option value="Şahbuz" {% if request.user.customer.info.city == "Şahbuz" %}selected{% endif %}>Şahbuz</option>
+                <option value="Şamaxı" {% if request.user.customer.info.city == "Şamaxı" %}selected{% endif %}>Şamaxı</option>
+                <option value="Şəki" {% if request.user.customer.info.city == "Şəki" %}selected{% endif %}>Şəki</option>
+                <option value="Şəmkir" {% if request.user.customer.info.city == "Şəmkir" %}selected{% endif %}>Şəmkir</option>
+                <option value="Şərur" {% if request.user.customer.info.city == "Şərur" %}selected{% endif %}>Şərur</option>
+                <option value="Şirvan" {% if request.user.customer.info.city == "Şirvan" %}selected{% endif %}>Şirvan</option>
+                <option value="Şuşa" {% if request.user.customer.info.city == "Şuşa" %}selected{% endif %}>Şuşa</option>
+                <option value="Siyəzən" {% if request.user.customer.info.city == "Siyəzən" %}selected{% endif %}>Siyəzən</option>
+                <option value="Sumqayıt" {% if request.user.customer.info.city == "Sumqayıt" %}selected{% endif %}>Sumqayıt</option>
+                <option value="Tərtər" {% if request.user.customer.info.city == "Tərtər" %}selected{% endif %}>Tərtər</option>
+                <option value="Tovuz" {% if request.user.customer.info.city == "Tovuz" %}selected{% endif %}>Tovuz</option>
+                <option value="Ucar" {% if request.user.customer.info.city == "Ucar" %}selected{% endif %}>Ucar</option>
+                <option value="Xaçmaz" {% if request.user.customer.info.city == "Xaçmaz" %}selected{% endif %}>Xaçmaz</option>
+                <option value="Xankəndi" {% if request.user.customer.info.city == "Xankəndi" %}selected{% endif %}>Xankəndi</option>
+                <option value="Xızı" {% if request.user.customer.info.city == "Xızı" %}selected{% endif %}>Xızı</option>
+                <option value="Xocalı" {% if request.user.customer.info.city == "Xocalı" %}selected{% endif %}>Xocalı</option>
+                <option value="Xocavənd" {% if request.user.customer.info.city == "Xocavənd" %}selected{% endif %}>Xocavənd</option>
+                <option value="Yardımlı" {% if request.user.customer.info.city == "Yardımlı" %}selected{% endif %}>Yardımlı</option>
+                <option value="Yevlax" {% if request.user.customer.info.city == "Yevlax" %}selected{% endif %}>Yevlax</option>
+                <option value="Zaqatala" {% if request.user.customer.info.city == "Zaqatala" %}selected{% endif %}>Zaqatala</option>
+                <option value="Zəngilan" {% if request.user.customer.info.city == "Zəngilan" %}selected{% endif %}>Zəngilan</option>
+                <option value="Zərdab" {% if request.user.customer.info.city == "Zərdab" %}selected{% endif %}>Zərdab</option>
+                </select>
+            </div>
+
+          <div class="form-group mb-3">
+            <label for="address">Ünvan <span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="address" value="{% if request.user.customer.info.address %}{{request.user.customer.info.address}}{% endif %}" required />
+          </div>
+          <div class="form-group mb-3">
+            <label for="town">Kənd və ya Qəsəbə</label>
+            <input type="text" class="form-control" name="town" value="{% if request.user.customer.info.town %}{{request.user.customer.info.town}}{% endif %}" />
+          </div>
+          <div class="form-group mb-3">
+            <label for="building">Bina (varsa)</label>
+            <input type="text" class="form-control" name="building" value="{% if request.user.customer.info.building %}{{request.user.customer.info.building}}{% endif %}" />
+          </div>
+          <div class="form-group mb-3">
+            <label for="postcode">Poçt Kodu <span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="postcode" value="{% if request.user.customer.info.postcode %}{{request.user.customer.info.postcode}}{% endif %}" required />
+          </div>
+          <div class="form-group mb-3">
+            <label for="phone">Telefon <span style="color: red">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              name="phone"
+              id="phone"
+              placeholder="+994XXXXXXXXX"
+              pattern="^\+994\d{9}$"
+              maxlength="13"
+              value="{% if request.user.customer.info.phone %}{{request.user.customer.info.phone}}{% endif %}"
+              required
+              title="Telefon nömrəsi +994 ilə başlamalı və 13 simvol olmalıdır"
+            />
+          </div>
+
+          <div class="text" style="margin-top: 30px">
+            <button class="ot-btn btn-sm px-4" type="submit">
+            Çatdırılma Məlumatlarını Yenilə <i class="fas fa-arrow-right ms-2"></i>
+          </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+        <!-- Sifarişlər -->
+        <div class="col-12 mt-5">
+        <h5 class="mb-3 fw-semibold">Sifarişlərim</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+            <thead class="table-light">
+                <tr>
+                <th scope="col">Sifariş №</th>
+                <th scope="col">Tarix</th>
+                <th scope="col">Ödəniş</th>
+                <th scope="col">Status</th>
+                <th scope="col">Ödəniş üsulu</th>
+                <th scope="col">Ödənilib?</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                
+                <tr>
+                    <td>#{{order.order.id}}</td>
+                    <td>{{order.order.create | date:"d.m.Y"}}</td>
+                    <td>{{order.order.total_price}} AZN</td>
+                    <td><span>{{order.status}}</span></td>
+                    <td>{{order.order.payment_method}}</td>
+
+                    <td>                    
+                      {% if order.did_pay %}
+                      <span style="color: green">Bəli</span>
+                      {% endif %}
+                      <span style="color: red">Xeyr</span></td>
+                    </tr>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+            </table>
+        </div>
+        </div>
+
+        <!-- Şifrə dəyişdirmə formu -->
+      <div class="col-md-12 space">
+        <h5 class="mb-3 fw-bold">Şifrəni Dəyiş</h5>
+        <form method="POST" action="{% url "user:password-changes" %}">
+            {% csrf_token %}
+          <div class="form-group mb-3 col-md-4">
+            <label for="old_password">Köhnə şifrə <span style="color: red">*</span></label>
+            <input type="password" class="form-control" name="old-password" required>
+          </div>
+          <div class="form-group mb-3 col-md-4">
+            <label for="new_password1">Yeni şifrə <span style="color: red">*</span></label>
+            <input type="password" class="form-control" name="new-password" required>
+          </div>
+          <div class="form-group mb-3 col-md-4">
+            <label for="new_password2">Yeni şifrə (təkrar) <span style="color: red">*</span></label>
+            <input type="password" class="form-control" name="new-password-re" required>
+          </div>
+          <div class="text-start" style="margin-top: 30px">
+            <button class="ot-btn btn-sm px-4" type="submit">
+            Şifrəni dəyiş <i class="fas fa-arrow-right ms-2"></i>
+          </button>
+          </div>
+        </form>
+      </div>
+  </div>
+</div>
+
+
+<script>
+  const phoneInput = document.getElementById("phone");
+
+  phoneInput.addEventListener("input", function () {
+    const value = phoneInput.value;
+    const pattern = /^\+994\d{0,9}$/;
+
+    if (!pattern.test(value)) {
+      phoneInput.setCustomValidity("Telefon nömrəsi +994 ilə başlamalı və yalnız 13 rəqəm daxil edilməlidir.");
+    } else {
+      phoneInput.setCustomValidity("");
+    }
+  });
+</script>
+
+
+
+
+
+{% endblock main %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+
+<script>
+  function togglePassword(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+
+    if (input.type === "password") {
+      input.type = "text";
+      icon.classList.remove("fa-eye");
+      icon.classList.add("fa-eye-slash");
+    } else {
+      input.type = "password";
+      icon.classList.remove("fa-eye-slash");
+      icon.classList.add("fa-eye");
+    }
+  }
+</script>
+
+
+<div class="login-space py-5 my-5">
+  <div class="container d-flex justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <form action="{% url 'user:register' %}" method="POST" >
+        {% csrf_token %}
+        <div class="text-center mb-4">
+          <h4 class="fw-bold">Qeydiyyatdan Keç</h4>
+        </div>
+        {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} text-danger">
+            {{ message }}
+            </div>
+        {% endfor %}
+        {% endif %}
+        <div class="form-group mb-3">
+           <input
+            type="text"
+            class="form-control form-control-sm"
+            placeholder="Ad"
+            name="name"
+            id="name"
+            required
+          />
+          </div>
+          <div class="form-group mb-3">
+           <input
+            type="text"
+            class="form-control form-control-sm"
+            placeholder="Soyad"
+            name="surname"
+            id="surname"
+            required
+          />
+          </div>
+        <div class="form-group mb-3">
+          <input
+            type="text"
+            class="form-control form-control-sm"
+            placeholder="İstifadəçi adı"
+            name="username"
+            id="username"
+            required
+          />
+        </div>
+        <div class="form-group mb-3">
+          <input
+            type="email"
+            class="form-control form-control-sm"
+            placeholder="Email"
+            name="email"
+            id="email"
+            required
+          />
+        </div>
+        <div class="form-group mb-3 position-relative">
+          <input
+            type="password"
+            class="form-control form-control-sm"
+            placeholder="Şifrə"
+            name="password"
+            id="password"
+            required
+          />
+          <span class="position-absolute" style="top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;" onclick="togglePassword('password', 'eyeIcon1')">
+            <i id="eyeIcon1" class="fas fa-eye"></i>
+          </span>
+        </div>
+
+        <div class="form-group mb-3 position-relative">
+          <input
+            type="password"
+            class="form-control form-control-sm"
+            placeholder="Təkrar şifrə"
+            name="re-password"
+            id="re-password"
+            required
+          />
+          <span class="position-absolute" style="top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;" onclick="togglePassword('re-password', 'eyeIcon2')">
+            <i id="eyeIcon2" class="fas fa-eye"></i>
+          </span>
+        </div>
+
+        <div class="form-group form-check my-3 d-flex align-items-center">
+            <input
+                class="form-check-input me-2"
+                type="checkbox"
+                name="terms"
+                id="terms"
+            />
+            <label class="form-check-label small" for="terms">
+                <a href="" target="_blank" class="text-decoration-none text-primary">
+                <span style="color: black; font-size: 16px">Şərtlər və qaydalarla razıyam   </span>
+                </a> 
+            </label>
+            </div>
+        <div class="form-btn mt-3 text-center">
+          <button class="ot-btn btn-sm px-4" type="submit">
+            Qeydiyyat <i class="fas fa-arrow-right ms-2"></i>
+          </button>
+        </div>
+        <div class="text-center mt-3">
+          <a href="{% url "user:login" %}" class="text-decoration-none small text-primary">
+            <span style="color: black; font-size: 16px">Hesabım var. <span style="font-weight: 600">Daxil ol</span></span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock main %}

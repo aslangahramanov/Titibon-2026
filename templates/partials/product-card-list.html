@@ -1,0 +1,105 @@
+
+
+<style>
+.image-wrapper-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: white; /* fallback */
+}
+
+.background-blur-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: white; /* Ağ fon */
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.foreground {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+</style>
+
+
+
+
+<div class="col-12">
+    <div
+      class="ot-product product-list bg-white"
+      data-cue="slideInUp"
+    >
+      <div class="product-img">
+        <a href="{% url "shop:product" pk=product.pk slug=product.slug %}">
+            <div class="image-wrapper-grid">
+              
+              <!-- Arxa planda sadəcə ağ fon -->
+              <div class="background-blur-grid"></div>
+
+              <!-- Öndəki orijinal ölçülü şəkil -->
+              <img
+                class="foreground"
+                src="{{ product.images.first.image.url }}"
+                style="transform: rotate({{ product.images.first.degree|default:'0' }}deg)"
+                alt="Product Image"
+              />
+              
+            </div>
+          </a>
+
+        <span class="product-tag">
+          {% if product.discount %}<span class="tag">-{{product.discount}}%</span>{% endif %}
+          {% if product.is_new %}<span class="offer">Yeni</span>{% endif %}
+          </span>
+      </div>
+      <div class="product-content">
+        <h3 class="box-title">
+          <a href="{% url "shop:product" pk=product.pk slug=product.slug %}"
+            >{{product.title}}</a
+          >
+        </h3>
+        <span class="price">{{product.price}} AZN {% if product.old_price %}<del>{{product.old_price}} AZN</del>{% endif %}</span>
+        <div class="woocommerce-product-rating">
+          <div class="star-rating">
+            <i class="fas fa-star selected"></i>
+            <i class="fas fa-star selected"></i>
+            <i class="fas fa-star selected"></i>
+            <i class="fas fa-star selected"></i>
+            <i class="far fa-star"></i> <!-- Boş ulduz -->
+          </div>
+          <span class="rating-text">4.0</span>
+        </div>
+        <p class="content">
+          {{product.description | linebreaksbr | truncatechars:230}}
+        </p>
+        <div class="btn-wrap">
+          <a class="ot-btn style7" href="{% url "shop:product" pk=product.pk slug=product.slug %}"
+            ><i class="fa-light fa-eye me-1"></i>
+            Məhsula Bax</a
+          >
+          <div class="actions">
+            <button class="icon-btn wishlist-btn"
+                    data-product-id="{{ product.id }}"
+                    data-url="{% url 'user:toggle_wishlist' %}"
+                    data-csrf="{{ csrf_token }}">
+              <i class="{% if product.id in wishlist_ids %}fa-solid text-danger{% else %}fa-regular{% endif %} fa-heart"></i>
+            </button>
+            {% comment %} <a href="#QuickView" class="icon-btn popup-content"
+              ><i class="far fa-eye"></i
+            ></a> {% endcomment %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  

@@ -1,0 +1,19 @@
+version: "3.10"
+
+services:
+  web:
+    container_name: Titibon
+    build: .
+    restart: "always"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/code
+      - ./static/:/code/static/
+      - ./media/:/code/media/
+    env_file: .env
+
+networks:
+  default:
+    external:
+      name: nginx-proxy

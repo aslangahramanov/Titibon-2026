@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+
+{% block main %}
+
+
+    <div
+      style="height: 280px;"
+      class="breadcumb-wrapper"
+      data-bg-src="{% if static_info.breadcrumb_image %}{{static_info.breadcrumb_image.url}}{% endif %}"
+    >
+      <div class="container">
+        {% comment %} <div class="breadcumb-content">
+          <h1 class="breadcumb-title" data-cue="slideInUp">Haqqımızda</h1>
+          <ul class="breadcumb-menu">
+            <li data-cue="slideInUp" data-delay="100">
+              <a href="{% url "info:home" %}">Ana Səhifə</a>
+            </li>
+            <li data-cue="slideInUp" data-delay="100">Haqqımızda</li>
+          </ul>
+        </div> {% endcomment %}
+      </div>
+    </div>
+    <div class="about-sec1 space" id="about-sec">
+      <div class="container">
+        <div class="row gy-40 align-items-center">
+          <div class="col-xxl-7 col-xl-6">
+            <div class="img-box1">
+              <div class="img1" data-cue="slideInLeft">
+                <img src="{{about.image.url}}" alt="{{about.title}}" />
+              </div>
+            </div>
+          </div>
+          <div class="col-xxl-5 col-xl-6">
+            <div class="about-wrap1">
+              <div class="title-area mb-37">
+                <span class="sub-title text-theme" data-cue="slideInUp"
+                  >Haqqımızda</span
+                >
+                <h2 class="sec-title" data-cue="slideInUp" data-delay="100">
+                  {{about.title}}
+                </h2>
+                <p class="sec-text" data-cue="slideInUp" data-delay="200">
+                  {{about.content | linebreaksbr}}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+{% endblock main %}

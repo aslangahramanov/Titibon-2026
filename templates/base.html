@@ -1,0 +1,407 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html class="no-js" lang="zxx">
+  <!-- Mirrored from html.onertheme.com/babymart/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 22 Mar 2025 21:24:42 GMT -->
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Titibon - Məhsullar</title>
+    <meta name="author" content="Babymart" />
+    <meta name="description" content="Babymart - Baby Shop HTML Template" />
+    <meta name="keywords" content="Babymart - Baby Shop HTML Template" />
+    <meta name="robots" content="INDEX,FOLLOW" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,shrink-to-fit=no"
+    />
+    
+
+    <link rel="icon" href="{% static 'assets/img/favicons/icon-titi.png' %}" type="image/png">
+
+    <link rel="manifest" href="{% static 'site.webmanifest' %}">
+
+    <link rel="manifest" href="{% static 'assets/img/favicons/manifest.json' %}" />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta
+      name="msapplication-TileImage"
+      content="{% static "" %}assets/img/favicons/ms-icon-144x144.png"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="preconnect" href="https://fonts.googleapis.com/" />
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'assets/css/app.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/fontawesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      />
+
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"
+    />
+
+    <!-- CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+    <!-- JS -->
+
+  </head>
+
+  <body>
+    
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    {% include "partials/quick-view.html" %}
+
+      <div class="sidemenu-wrapper sidemenu-cart">
+        <div class="sidemenu-content">
+          <button class="closeButton sideMenuCls">
+            <i class="far fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="sidemenu-wrapper sidemenu-info">
+        <div class="sidemenu-content">
+          <button class="closeButton sideMenuCls">
+            <i class="far fa-times"></i>
+          </button>
+          <div class="widget">
+            <div class="ot-widget-about">
+              <div class="about-logo">
+                <a href="index.html"
+                  ><img loading="lazy" width="200" height="60" src="{{static_info.header_logo.url}}" alt="Titibon"
+                /></a>
+              </div>
+              <p class="about-text">
+                {{static_info.footer_slogan}}
+              </p>
+              <div class="ot-social">
+                <a href="https://www.facebook.com/"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.twitter.com/"
+                  ><i class="fab fa-twitter"></i
+                ></a>
+                <a href="https://www.linkedin.com/"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+                <a href="https://www.whatsapp.com/"
+                  ><i class="fab fa-whatsapp"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="widget">
+            <h3 class="widget_title">Bizimlə Əlaqə</h3>
+            <div class="ot-widget-contact">
+              <div class="info-box">
+                <div class="info-box_icon">
+                  <i class="fas fa-location-dot"></i>
+                </div>
+                <p class="info-box_text">
+                  {{static_info.address}}
+                </p>
+              </div>
+              <div class="info-box">
+                <div class="info-box_icon"><i class="fas fa-phone"></i></div>
+                <p class="info-box_text">
+                  <a href="tel:{{static_info.phone}}" class="info-box_link"
+                    >{{static_info.phone}}</a
+                  >
+                </p>
+              </div>
+              <div class="info-box">
+                <div class="info-box_icon"><i class="fas fa-envelope"></i></div>
+                <p class="info-box_text">
+                  <a href="mailto:{{static_info.email}}" class="info-box_link"
+                    >{{static_info.email}}</a
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="widget">
+            <h3 class="widget_title">Son Xəbərlər</h3>
+            <div class="newsletter-widget">
+              <p class="footer-text">
+                Yeniliklerden xeberdar olmaq ucun abune olun
+              </p>
+              <form action="#" class="newsletter-form">
+                <div class="form-group">
+                  <input
+                    class="form-control"
+                    type="email"
+                    placeholder="E-poct daxil edin..."
+                    required=""
+                  />
+                </div>
+                <button type="submit" class="icon-btn">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    <div class="ot-menu-wrapper">
+      <div class="ot-menu-area text-center">
+        <button class="ot-menu-toggle"><i class="fal fa-times"></i></button>
+        <div class="mobile-logo">
+          <a href="{% url "info:home" %}"
+            ><img loading="lazy" width="200" height="60" src="{{static_info.header_logo.url}}" alt="Titibon"
+          /></a>
+        </div>
+        <div class="ot-mobile-menu">
+          <div class="mobile-search-input">
+            <form method="GET" action="{% url "shop:products" %}">
+              <input
+                  class="form-control"
+                  type="text"
+                  placeholder="Məhsul Axtar..."
+                  name="search"
+                />
+            </form>
+          </div>
+          <ul>
+            <li class="menu-item-has-children">
+              <a href="{% url "info:home" %}">Ana Səhifə</a>
+            </li>
+            <li class="menu-item-has-children">
+              <a href="{% url "shop:products" %}">Məhsullar</a>
+              <ul class="sub-menu">
+                {% for category in categories %}
+
+                <li><a href="{% url "shop:products" %}?category={{category.slug}}">{{category.name}}</a>
+                
+                <ul class="sub-menu">
+                  {% for sub in category.sub_category.all %}
+
+                  <li><a href="{% url "shop:products" %}?sub-cat={{sub.slug}}">{{sub.name}}</a></li>
+
+                  {% endfor %}
+                </ul>
+                
+                </li>
+
+                {% endfor %}
+              </ul>
+            </li>
+            <li class="menu-item-has-children">
+              <a href="{% url "info:about" %}">Haqqımızda</a>
+            </li>
+            <li class="menu-item-has-children">
+              <a href="">Bloq</a>
+            </li>
+            <li><a href="{% url "info:contact" %}">Əlaqə</a></li>
+            
+              {% if request.user.is_authenticated %}
+              <li><a href="{% url "info:contact" %}">Favorilərim</a></li>
+              <li><a href="{% url "info:contact" %}">Səbət</a></li>
+              <li><a href="{% url "user:account" %}">Hesabım</a></li>
+              <li><a href="{% url "user:logout" %}">Çıxış</a></li>
+
+              {% else %}
+
+              <li><a href="{% url "user:login" %}">Giriş</a></li> 
+
+              {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sidemenu-wrapper sidemenu-cart">
+      <div class="sidemenu-content">
+        <button class="closeButton sideMenuCls">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="widget woocommerce widget_shopping_cart">
+          <h3 class="widget_title">Alış Veriş Səbəti</h3>
+
+          <!-- Bu hissəyə JS ilə yazılacaq -->
+          <div class="widget_shopping_cart_content" id="cart-content" remove-url="{% url 'user:remove_from_cart' %}">
+            <!-- JS vasitəsilə doldurulacaq -->
+            <p>Yüklənir...</p> <!-- Əvvəlcədən yüklənmə mesajı -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sidemenu-wrapper sidemenu-info">
+      <div class="sidemenu-content">
+        <button class="closeButton sideMenuCls">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="widget">
+          <div class="ot-widget-about">
+            <div class="about-logo">
+              <a href="{% url "info:home" %}"
+                ><img loading="lazy" width="200" height="60" style="width: 200px;" src="{{static_info.header_logo.url}}" alt="Titibon"
+              /></a>
+            </div>
+            <p class="about-text">
+              {{static_info.footer_slogan}}
+            </p>
+            <div class="ot-social">
+              {% if social_media.facebook %}
+
+                <a target="_blank" href="{{social_media.facebook}}"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.instagram %}
+
+              <a target="_blank" href="{{social_media.instagram}}"
+              ><i class="fab fa-instagram"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.whatsapp %}
+
+              <a target="_blank" href="{{social_media.whatsapp}}"
+              ><i class="fab fa-whatsapp"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.x %}
+
+              <a target="_blank" href="{{social_media.x}}"
+              ><i class="fab fa-twitter"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.tiktok %}
+
+              <a target="_blank" href="{{social_media.tiktok}}"
+              ><i class="fab fa-tiktok"></i
+              ></a>
+              
+              {% endif %}
+
+              {% if social_media.telegram %}
+
+              <a target="_blank" href="{{social_media.telegram}}"
+              ><i class="fab fa-telegram"></i
+              ></a>
+              
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="widget">
+          <h3 class="widget_title">Əlaqə</h3>
+          <div class="ot-widget-contact">
+            <div class="info-box">
+              <div class="info-box_icon">
+                <i class="fas fa-location-dot"></i>
+              </div>
+              <p class="info-box_text">
+                {{static_info.address}}
+              </p>
+            </div>
+            <div class="info-box">
+              <div class="info-box_icon"><i class="fas fa-phone"></i></div>
+              <p class="info-box_text">
+                <a href="tel:{{static_info.phone}}" class="info-box_link"
+                  >{{static_info.phone}}</a
+                >
+              </p>
+            </div>
+            <div class="info-box">
+              <div class="info-box_icon"><i class="fas fa-envelope"></i></div>
+              <p class="info-box_text">
+                <a href="mailto:{{static_info.email}}" class="info-box_link"
+                  >{{static_info.email}}</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+        {% comment %} <div class="widget">
+          <h3 class="widget_title">Newsletter</h3>
+          <div class="newsletter-widget">
+            <p class="footer-text">
+              Sign up to searing weekly newsletter to get the latest updates
+              from us.
+            </p>
+            <form action="#" class="newsletter-form">
+              <div class="form-group">
+                <input
+                  class="form-control"
+                  type="email"
+                  placeholder="Enter Email Address"
+                  required=""
+                />
+              </div>
+              <button type="submit" class="icon-btn">
+                <i class="fal fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div> {% endcomment %}
+      </div>
+    </div>
+
+
+    {% include "includes/header.html" %}
+
+
+
+      {% block main %}
+      
+      
+      {% endblock main %}
+
+
+
+
+    {% include "includes/footer.html" %}
+
+
+    <div class="scroll-top">
+        <svg
+          class="progress-circle svg-content"
+          width="100%"
+          height="100%"
+          viewBox="-1 -1 102 102"
+        >
+          <path
+            d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+            style="
+              transition: stroke-dashoffset 10ms linear 0s;
+              stroke-dasharray: 307.919, 307.919;
+              stroke-dashoffset: 307.919;
+            "
+          ></path>
+        </svg>
+      </div>
+      <script defer src="{% static 'assets/js/vendor/jquery-3.7.1.min.js' %}"></script>
+      <script defer src="{% static 'assets/js/app.min.js' %}"></script>
+      <script defer src="{% static 'assets/js/particles-config.js' %}"></script>
+      <script defer src="{% static 'assets/js/main.js' %}"></script>
+      <script defer src="{% static 'assets/js/custom.js' %}"></script>
+      <script defer src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+
+
+
+    </body>
+    <!-- Mirrored from html.onertheme.com/babymart/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 22 Mar 2025 21:25:36 GMT -->
+  </html>
+  
